@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RiskIQ — Investor Psychology Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f4f1;
+  --surface: #ffffff;
+  --surface2: #f0efe9;
+  --surface3: #e8e6de;
+  --border: #e2e0d8;
+  --border-strong: #c8c5b8;
+  --text: #1a1917;
+  --muted: #706e65;
+  --subtle: #a8a59c;
+  --green: #2d6a4f;
+  --green-bg: #e8f5ee;
+  --green-mid: #a8d8c0;
+  --red: #9b2335;
+  --red-bg: #fdf0f1;
+  --red-mid: #f0b0b5;
+  --amber: #92400e;
+  --amber-bg: #fef3e0;
+  --amber-mid: #e8c070;
+  --blue: #1e3a5f;
+  --blue-bg: #e8f0f8;
+  --purple: #5b3d8a;
+  --r: 12px;
+  --r-sm: 8px;
+  --r-lg: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2.5rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo-mark {
+  width: 26px; height: 26px;
+  background: var(--text);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.logo-mark svg { width: 14px; height: 14px; }
+.header-right { display: flex; align-items: center; gap: 1.5rem; }
+.header-tag { font-size: 0.7rem; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.8px; }
+.hdr-prog-wrap { display: none; align-items: center; gap: 10px; }
+.hdr-prog-wrap.visible { display: flex; }
+.hdr-prog-label { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.78rem; color: var(--text); }
+.hdr-prog-mini { width: 80px; height: 2px; background: var(--border); border-radius: 1px; overflow: hidden; }
+.hdr-prog-mini-fill { height: 100%; background: var(--text); border-radius: 1px; transition: width 0.4s ease; }
+
+/* ── HERO ── */
+.hero { max-width: 700px; margin: 0 auto; padding: 5rem 2rem 5rem; }
+.hero-eyebrow {
+  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.4px;
+  color: var(--subtle); margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--subtle); }
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -2px;
+  margin-bottom: 1.25rem;
+  color: var(--text);
+}
+.hero-desc {
+  font-size: 1rem; color: var(--muted); line-height: 1.8; font-weight: 300;
+  max-width: 540px; margin-bottom: 3rem;
+}
+.hero-meta {
+  display: flex; gap: 2.5rem; margin-bottom: 3rem;
+  padding-bottom: 2.5rem; border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.meta-item { display: flex; align-items: flex-start; gap: 12px; }
+.meta-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.5px; color: var(--text); line-height: 1; }
+.meta-label { font-size: 0.73rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+.hero-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 3rem; }
+.hero-feat {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  padding: 1.1rem 1.2rem; display: flex; align-items: flex-start; gap: 10px;
+}
+.feat-icon {
+  width: 28px; height: 28px; border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 0.9rem;
+}
+.feat-text { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+.feat-text strong { color: var(--text); font-weight: 600; display: block; margin-bottom: 2px; }
+
+.btn-start {
+  background: var(--text); color: #fff;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.88rem;
+  padding: 14px 30px; border-radius: 100px; border: none; cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  letter-spacing: -0.2px; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-start:hover { opacity: 0.82; transform: translateY(-1px); }
+
+/* ── QUIZ AREA ── */
+#quiz-wrap { max-width: 700px; margin: 0 auto; padding: 2rem 2rem 6rem; display: none; }
+
+/* Progress */
+.prog-bar-wrap { margin-bottom: 2rem; }
+.prog-bar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.prog-bar-label { font-size: 0.7rem; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.8px; }
+.prog-bar-num { font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--text); }
+.prog-track { height: 2px; background: var(--border); border-radius: 1px; overflow: hidden; }
+.prog-fill { height: 2px; background: var(--text); border-radius: 1px; transition: width 0.5s cubic-bezier(0.4,0,0.2,1); }
+
+/* Dimension pills */
+.dim-row { display: flex; gap: 6px; margin-bottom: 1rem; align-items: center; flex-wrap: wrap; }
+.dim-pill {
+  font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.9px; font-weight: 600;
+  padding: 3px 10px; border-radius: 100px;
+  border: 1px solid var(--border-strong); color: var(--muted); background: var(--surface);
+}
+.dim-pill.scenario { border-color: #c5d4e0; background: #f0f5f8; color: var(--blue); }
+.dim-pill.psychology { border-color: #d4c8e8; background: #f5f2fb; color: var(--purple); }
+.dim-pill.behavior { border-color: #e8d8c0; background: #fdf6ec; color: var(--amber); }
+.dim-pill.physiology { border-color: #d8e8d4; background: #f0f8ee; color: var(--green); }
+.dim-pill.experience { border-color: var(--border-strong); background: var(--surface2); color: var(--muted); }
+
+/* Mechanic type badge */
+.mechanic-badge {
+  font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.8px;
+  color: var(--subtle); padding: 2px 8px;
+  border: 1px dashed var(--border-strong); border-radius: 4px;
+}
+
+/* Question card */
+.q-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 2rem;
+  animation: fadeUp 0.35s cubic-bezier(0.4,0,0.2,1);
+  margin-bottom: 1rem;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.q-num { font-size: 0.66rem; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.9px; margin-bottom: 0.6rem; }
+.q-headline {
+  font-family: 'Syne', sans-serif; font-size: 1.12rem; font-weight: 700;
+  line-height: 1.38; letter-spacing: -0.3px; margin-bottom: 0.75rem; color: var(--text);
+}
+.q-context {
+  font-size: 0.8rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem;
+  font-style: italic; padding: 0.85rem 1rem; background: var(--surface2);
+  border-radius: var(--r-sm); border-left: 2px solid var(--border-strong);
+}
+.q-context strong { color: var(--text); font-style: normal; }
+.q-instruction { font-size: 0.78rem; color: var(--muted); margin-bottom: 1rem; }
+
+/* ── LIVE DIM INDICATORS ── */
+.dims-row { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.dim-indicator {
+  display: flex; align-items: center; gap: 7px;
+  padding: 6px 11px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-size: 0.68rem; color: var(--muted);
+}
+.dim-ind-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); flex-shrink: 0; }
+.dim-ind-bar { width: 44px; height: 2px; background: var(--border); border-radius: 1px; overflow: hidden; }
+.dim-ind-fill { height: 100%; border-radius: 1px; transition: width 0.6s cubic-bezier(0.4,0,0.2,1); }
+.dim-indicator.d-risk .dim-ind-dot { background: var(--green); }
+.dim-indicator.d-risk .dim-ind-fill { background: var(--green); }
+.dim-indicator.d-emotion .dim-ind-dot { background: var(--purple); }
+.dim-indicator.d-emotion .dim-ind-fill { background: var(--purple); }
+.dim-indicator.d-bias .dim-ind-dot { background: var(--amber); }
+.dim-indicator.d-bias .dim-ind-fill { background: var(--amber); }
+
+/* ── ALLOCATOR ── */
+.allocator-wrap { }
+.alloc-total {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1.25rem; padding: 0.75rem 1rem;
+  background: var(--surface2); border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+}
+.alloc-total-label { font-size: 0.75rem; color: var(--muted); }
+.alloc-remaining {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem;
+  color: var(--text); transition: color 0.25s;
+}
+.alloc-remaining.overspent { color: var(--red); }
+.alloc-remaining.done { color: var(--green); }
+
+.alloc-item {
+  margin-bottom: 0.85rem; padding: 1.1rem 1.2rem;
+  background: var(--surface2); border-radius: var(--r-sm);
+  border: 1px solid var(--border); transition: border-color 0.2s;
+}
+.alloc-item:has(input:not(:disabled)):hover { border-color: var(--border-strong); }
+.alloc-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.alloc-item-name { font-size: 0.83rem; font-weight: 500; color: var(--text); }
+.alloc-item-val {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.92rem;
+  color: var(--text); min-width: 80px; text-align: right;
+}
+.alloc-item-sub { font-size: 0.7rem; color: var(--subtle); margin-bottom: 10px; }
+input[type=range].alloc-slider {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 4px; border-radius: 2px; outline: none; cursor: pointer;
+}
+input[type=range].alloc-slider:disabled { opacity: 0.4; cursor: default; }
+input[type=range].alloc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--surface); cursor: pointer;
+  border: 2px solid var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+input[type=range].alloc-slider:disabled::-webkit-slider-thumb { border-color: var(--border-strong); }
+input[type=range].alloc-slider.safe { background: linear-gradient(90deg, var(--green) var(--pct,0%), var(--border) var(--pct,0%)); }
+input[type=range].alloc-slider.moderate { background: linear-gradient(90deg, var(--amber) var(--pct,0%), var(--border) var(--pct,0%)); }
+input[type=range].alloc-slider.aggressive { background: linear-gradient(90deg, var(--red) var(--pct,0%), var(--border) var(--pct,0%)); }
+
+.alloc-bar-visual { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin-top: 1rem; gap: 2px; }
+.abv-seg { height: 100%; border-radius: 3px; transition: flex 0.3s; min-width: 0; }
+.abv-safe { background: var(--green); }
+.abv-moderate { background: var(--amber); }
+.abv-aggressive { background: var(--red); }
+.abv-empty { background: var(--border); }
+.alloc-legend { display: flex; gap: 14px; margin-top: 8px; flex-wrap: wrap; }
+.alloc-legend-item { display: flex; align-items: center; gap: 5px; font-size: 0.65rem; color: var(--subtle); }
+.alloc-legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ── DIAL ── */
+.dial-wrap { padding: 0.5rem 0; }
+.dial-labels { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.dial-label-left, .dial-label-right { font-size: 0.73rem; font-weight: 600; padding: 3px 10px; border-radius: 5px; }
+.dial-label-left { color: var(--green); background: var(--green-bg); }
+.dial-label-right { color: var(--red); background: var(--red-bg); }
+.dial-desc-row { display: flex; justify-content: space-between; margin-bottom: 12px; }
+.dial-desc { font-size: 0.68rem; color: var(--subtle); max-width: 42%; line-height: 1.45; }
+.dial-desc.right { text-align: right; }
+input[type=range].dial-slider {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 5px; border-radius: 3px; outline: none; cursor: pointer;
+}
+input[type=range].dial-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--surface); border: 2.5px solid var(--text); cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: transform 0.1s;
+}
+input[type=range].dial-slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
+.dial-current-label {
+  text-align: center; margin-top: 12px;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.88rem;
+  color: var(--text); min-height: 1.4rem; transition: color 0.3s;
+  padding: 6px 0; border-top: 1px solid var(--border);
+}
+
+/* ── RANK ── */
+.rank-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.rank-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 13px; background: var(--surface2);
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  cursor: grab; user-select: none;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  font-size: 0.85rem; font-weight: 500;
+}
+.rank-item:active { cursor: grabbing; }
+.rank-item.dragging { opacity: 0.3; transform: scale(0.98); }
+.rank-item.drag-over { background: #eae8e0; border-color: var(--border-strong); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.rank-handle { color: var(--border-strong); font-size: 13px; flex-shrink: 0; line-height: 1; }
+.rank-num {
+  width: 22px; height: 22px; border-radius: 6px;
+  background: var(--border); display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.68rem; color: var(--text);
+  flex-shrink: 0; transition: background 0.2s, color 0.2s;
+}
+.rank-num.n1 { background: var(--text); color: #fff; }
+.rank-item-text { flex: 1; }
+.rank-item-sub { font-size: 0.68rem; color: var(--subtle); font-weight: 400; margin-top: 2px; }
+.rank-hint { font-size: 0.68rem; color: var(--subtle); margin-top: 8px; display: flex; align-items: center; gap: 5px; }
+
+/* ── CONFIDENCE ── */
+.conf-scale { display: flex; gap: 5px; margin-bottom: 0.75rem; flex-wrap: wrap; }
+.conf-btn {
+  flex: 1; min-width: 60px; padding: 11px 6px;
+  border-radius: var(--r-sm); border: 1px solid var(--border);
+  background: var(--surface2); cursor: pointer;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.83rem;
+  color: var(--muted); transition: all 0.15s; text-align: center;
+}
+.conf-btn:hover:not(:disabled) { border-color: var(--border-strong); color: var(--text); background: var(--surface); }
+.conf-btn.selected { background: var(--text); color: #fff; border-color: var(--text); }
+.conf-btn:disabled:not(.selected) { opacity: 0.35; cursor: default; }
+.conf-labels { display: flex; justify-content: space-between; margin-bottom: 0.75rem; }
+.conf-label-text { font-size: 0.63rem; color: var(--subtle); }
+.conf-reveal {
+  margin-top: 1rem; padding: 0.9rem 1rem; border-radius: var(--r-sm);
+  font-size: 0.79rem; line-height: 1.6; display: none; animation: fadeUp 0.25s ease;
+}
+.conf-reveal.show { display: block; }
+.conf-reveal.warn { background: var(--amber-bg); border: 1px solid var(--amber-mid); color: var(--amber); }
+.conf-reveal.good { background: var(--green-bg); border: 1px solid var(--green-mid); color: var(--green); }
+.conf-reveal.caution { background: var(--red-bg); border: 1px solid var(--red-mid); color: var(--red); }
+
+/* ── SPEED ROUND ── */
+.speed-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+.speed-alert { font-size: 0.75rem; color: var(--red); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.speed-timer-display {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem;
+  color: var(--text); letter-spacing: -1px; line-height: 1;
+  transition: color 0.3s;
+}
+.speed-timer-display.urgent { color: var(--red); animation: pulse 0.5s infinite alternate; }
+@keyframes pulse { from { opacity: 1; } to { opacity: 0.5; } }
+.speed-timer-bar { height: 3px; background: var(--border); border-radius: 2px; margin-bottom: 1.5rem; overflow: hidden; }
+.speed-timer-fill { height: 100%; background: var(--red); border-radius: 2px; width: 100%; transition: width linear; }
+.speed-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.speed-btn {
+  padding: 1.4rem 1.1rem; border-radius: var(--r-sm);
+  border: 1px solid var(--border); background: var(--surface2);
+  cursor: pointer; font-size: 0.88rem; font-weight: 500; color: var(--text);
+  line-height: 1.4; transition: all 0.15s; text-align: center;
+}
+.speed-btn:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface); }
+.speed-btn.selected-yes { background: var(--green-bg); border-color: var(--green-mid); color: var(--green); }
+.speed-btn.selected-no { background: var(--red-bg); border-color: var(--red-mid); color: var(--red); }
+.speed-btn.timeout { opacity: 0.35; cursor: default; }
+.speed-result {
+  margin-top: 1rem; padding: 0.85rem 1rem; border-radius: var(--r-sm);
+  font-size: 0.78rem; line-height: 1.55; display: none;
+}
+.speed-result.show { display: block; }
+
+/* ── TEMPERATURE ── */
+.temp-wrap { }
+.temp-scale-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.temp-end { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.temp-end-emoji { font-size: 1.5rem; line-height: 1; }
+.temp-end-label { font-size: 0.62rem; color: var(--subtle); text-align: center; max-width: 100px; }
+.temp-track { flex: 1; margin: 0 12px; }
+input[type=range].temp-slider {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 8px; border-radius: 4px; outline: none; cursor: pointer;
+}
+input[type=range].temp-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--surface); border: 2.5px solid var(--text); cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.temp-readout {
+  margin-top: 1rem; padding: 0.85rem 1rem;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: var(--r-sm); font-size: 0.79rem; color: var(--muted);
+  line-height: 1.6; min-height: 56px; transition: background 0.3s;
+}
+
+/* ── MULTIPLE CHOICE ── */
+.mc-options { display: flex; flex-direction: column; gap: 8px; }
+.mc-btn {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 13px 14px; background: var(--surface2);
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  cursor: pointer; transition: all 0.15s; text-align: left; width: 100%;
+  font-family: 'DM Sans', sans-serif;
+}
+.mc-btn:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface); }
+.mc-btn.selected { background: var(--text); border-color: var(--text); }
+.mc-btn.selected .mc-key { background: rgba(255,255,255,0.12); color: #fff; border-color: transparent; }
+.mc-btn.selected .mc-text { color: #fff; }
+.mc-btn.selected .mc-sub { color: rgba(255,255,255,0.6); }
+.mc-btn:disabled:not(.selected) { opacity: 0.35; cursor: default; }
+.mc-key {
+  width: 26px; height: 26px; border-radius: 6px; background: var(--surface);
+  border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.68rem;
+  color: var(--muted); flex-shrink: 0; margin-top: 1px;
+}
+.mc-text { font-size: 0.86rem; color: var(--text); line-height: 1.45; font-weight: 500; }
+.mc-sub { display: block; font-size: 0.7rem; color: var(--subtle); font-weight: 400; margin-top: 3px; }
+
+/* ── CHART ── */
+.mini-chart {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 1.1rem 1.2rem; margin-bottom: 1.25rem;
+}
+.chart-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px; }
+.chart-title { font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--subtle); }
+.chart-stat { font-size: 0.68rem; color: var(--red); font-weight: 500; display: flex; align-items: center; gap: 4px; }
+.candle-row { display: flex; align-items: flex-end; gap: 3px; height: 68px; }
+.candle-wrap {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  justify-content: flex-end; height: 100%; position: relative; gap: 0;
+}
+.c-wick { width: 1px; background: currentColor; }
+.c-body { width: 8px; border-radius: 2px; min-height: 2px; }
+.bull { color: var(--green); } .bull .c-body { background: var(--green); }
+.bear { color: var(--red); } .bear .c-body { background: var(--red); }
+.doji { color: var(--subtle); } .doji .c-body { background: var(--subtle); }
+.c-label { font-size: 0.5rem; color: var(--subtle); margin-top: 3px; text-align: center; display: none; }
+
+/* ── PORTFOLIO BUILDER ── */
+.portfolio-builder { }
+.portfolio-budget {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.75rem 1rem; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: var(--r-sm); margin-bottom: 1rem; font-size: 0.82rem;
+}
+.pb-budget-label { color: var(--muted); }
+.pb-budget-val { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--text); }
+.pb-budget-val.danger { color: var(--red); }
+.pb-instruments { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1rem; }
+.pb-instrument {
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  background: var(--surface2); overflow: hidden; transition: all 0.15s;
+}
+.pb-inst-header {
+  padding: 0.75rem 0.9rem; display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; transition: background 0.15s;
+}
+.pb-inst-header:hover { background: var(--surface); }
+.pb-inst-name { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+.pb-inst-risk { font-size: 0.63rem; font-weight: 500; padding: 2px 7px; border-radius: 4px; }
+.pb-inst-risk.low { background: var(--green-bg); color: var(--green); }
+.pb-inst-risk.med { background: var(--amber-bg); color: var(--amber); }
+.pb-inst-risk.high { background: var(--red-bg); color: var(--red); }
+.pb-inst-body { padding: 0 0.9rem 0.75rem; display: none; }
+.pb-inst-body.open { display: block; }
+.pb-inst-desc { font-size: 0.68rem; color: var(--subtle); margin-bottom: 8px; line-height: 1.45; }
+.pb-qty-row { display: flex; align-items: center; gap: 8px; }
+.pb-qty-btn {
+  width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--surface); cursor: pointer; display: flex; align-items: center;
+  justify-content: center; font-size: 1rem; color: var(--text); transition: all 0.1s;
+  font-family: 'Syne', sans-serif; font-weight: 700;
+}
+.pb-qty-btn:hover { background: var(--surface3); border-color: var(--border-strong); }
+.pb-qty-val {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem;
+  min-width: 24px; text-align: center;
+}
+.pb-qty-cost { font-size: 0.68rem; color: var(--subtle); margin-left: auto; }
+.pb-pnl-preview {
+  padding: 0.75rem 1rem; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: var(--r-sm); font-size: 0.75rem;
+}
+.pb-pnl-row { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; }
+.pb-pnl-label { color: var(--muted); }
+.pb-pnl-val { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.82rem; }
+.pb-pnl-val.pos { color: var(--green); }
+.pb-pnl-val.neg { color: var(--red); }
+.pb-pnl-val.neutral { color: var(--text); }
+
+/* ── SCENARIO MATRIX ── */
+.scenario-matrix { }
+.sc-matrix-intro { font-size: 0.78rem; color: var(--muted); margin-bottom: 1rem; }
+.sc-matrix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1rem; }
+.sc-cell {
+  padding: 1rem; border: 1px solid var(--border); border-radius: var(--r-sm);
+  background: var(--surface2); cursor: pointer; transition: all 0.15s; text-align: center;
+}
+.sc-cell:hover:not(.locked) { border-color: var(--border-strong); background: var(--surface); }
+.sc-cell.selected { border-color: var(--text); background: var(--text); }
+.sc-cell.locked { opacity: 0.35; cursor: default; }
+.sc-cell-emoji { font-size: 1.5rem; margin-bottom: 5px; }
+.sc-cell-label { font-size: 0.75rem; font-weight: 600; color: var(--text); display: block; }
+.sc-cell.selected .sc-cell-label { color: #fff; }
+.sc-cell-sub { font-size: 0.63rem; color: var(--subtle); margin-top: 2px; }
+.sc-cell.selected .sc-cell-sub { color: rgba(255,255,255,0.65); }
+.sc-consequence {
+  padding: 0.9rem 1rem; border-radius: var(--r-sm); font-size: 0.8rem; line-height: 1.6;
+  display: none; animation: fadeUp 0.2s ease;
+}
+.sc-consequence.show { display: block; }
+.sc-consequence.warn { background: var(--amber-bg); border: 1px solid var(--amber-mid); color: var(--amber); }
+.sc-consequence.good { background: var(--green-bg); border: 1px solid var(--green-mid); color: var(--green); }
+.sc-consequence.caution { background: var(--red-bg); border: 1px solid var(--red-mid); color: var(--red); }
+
+/* ── NEXT BUTTON ── */
+.btn-next-wrap { margin-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+.btn-next {
+  background: var(--text); color: #fff;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem;
+  padding: 12px 26px; border-radius: 100px; border: none; cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  display: flex; align-items: center; gap: 8px;
+  opacity: 0; transform: translateY(5px); pointer-events: none;
+}
+.btn-next.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
+.btn-next:hover { opacity: 0.8; }
+.answered-note { font-size: 0.7rem; color: var(--subtle); }
+
+/* ── RESULT ── */
+#result-wrap { max-width: 700px; margin: 0 auto; padding: 2rem 2rem 6rem; display: none; }
+.result-header { padding: 2.5rem 0 2rem; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+.result-eyebrow {
+  font-size: 0.66rem; text-transform: uppercase; letter-spacing: 1.2px;
+  color: var(--subtle); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;
+}
+.result-eyebrow::before { content: ''; display: inline-block; width: 18px; height: 1px; background: var(--subtle); }
+.result-title {
+  font-family: 'Syne', sans-serif; font-size: clamp(2rem, 5.5vw, 3.2rem);
+  font-weight: 800; letter-spacing: -1.5px; line-height: 1.06; margin-bottom: 0.75rem;
+}
+.result-subtitle { font-size: 0.95rem; color: var(--muted); line-height: 1.75; font-weight: 300; max-width: 500px; margin-bottom: 1.5rem; }
+.result-profile-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border-radius: 100px; border: 1px solid var(--border-strong);
+  background: var(--surface); font-size: 0.8rem; font-weight: 500; color: var(--text);
+}
+.profile-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+.score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+.score-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1.25rem; }
+.sc-label { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--subtle); margin-bottom: 0.5rem; }
+.sc-score { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; line-height: 1; margin-bottom: 0.4rem; }
+.sc-bar { height: 2px; background: var(--border); border-radius: 1px; overflow: hidden; margin-bottom: 0.5rem; }
+.sc-fill { height: 100%; border-radius: 1px; transition: width 1s cubic-bezier(0.4,0,0.2,1); }
+.sc-desc { font-size: 0.73rem; color: var(--muted); line-height: 1.55; }
+
+.radar-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1.5rem; margin-bottom: 1.5rem; }
+.radar-card-label { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--subtle); margin-bottom: 1.25rem; }
+.radar-inner { display: flex; justify-content: center; }
+
+.insights-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1.5rem; margin-bottom: 1.5rem; }
+.insights-title { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--text); }
+.insight-row { display: flex; gap: 14px; padding: 0.85rem 0; border-bottom: 1px solid var(--border); }
+.insight-row:last-child { border-bottom: none; }
+.ins-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; min-width: 110px; color: var(--muted); margin-top: 1px; flex-shrink: 0; }
+.ins-text { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+.ins-text strong { color: var(--text); font-weight: 500; }
+
+.action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 2rem; }
+.btn-dl {
+  flex: 1; min-width: 150px; background: var(--text); color: #fff;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem;
+  padding: 13px 24px; border-radius: 100px; border: none; cursor: pointer;
+  transition: opacity 0.2s; text-align: center;
+}
+.btn-dl:hover { opacity: 0.8; }
+.btn-restart {
+  flex: 1; min-width: 150px; background: transparent; color: var(--text);
+  font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.85rem;
+  padding: 13px 24px; border-radius: 100px; border: 1px solid var(--border-strong);
+  cursor: pointer; transition: background 0.2s; text-align: center;
+}
+.btn-restart:hover { background: var(--surface2); }
+
+/* ── RISK BADGE CARD ── */
+.risk-badge-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  padding: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1.5rem;
+}
+.risk-badge-icon {
+  width: 64px; height: 64px; border-radius: 14px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+}
+.risk-badge-text-wrap { }
+.risk-badge-level { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; color: var(--subtle); margin-bottom: 4px; }
+.risk-badge-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.5px; margin-bottom: 4px; }
+.risk-badge-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+
+footer {
+  border-top: 1px solid var(--border); padding: 1.25rem 2.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.7rem; color: var(--subtle); flex-wrap: wrap; gap: 0.5rem;
+}
+footer a { color: var(--subtle); text-decoration: none; }
+footer a:hover { color: var(--text); }
+
+@media (max-width: 600px) {
+  header { padding: 0 1.25rem; }
+  .hero, #quiz-wrap, #result-wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .hero-meta { gap: 1.25rem; }
+  .score-grid { grid-template-columns: 1fr; }
+  .speed-choices { grid-template-columns: 1fr; }
+  .sc-matrix-grid { grid-template-columns: 1fr 1fr; }
+  .pb-instruments { grid-template-columns: 1fr; }
+  .risk-badge-card { flex-direction: column; align-items: flex-start; }
+  h1 { letter-spacing: -1px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 10L5.5 6L8 8.5L12 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    RiskIQ
+  </div>
+  <div class="header-right">
+    <span class="header-tag">SEBI Aligned · F&amp;O Profiling</span>
+    <div class="hdr-prog-wrap" id="hdr-prog-wrap">
+      <span class="hdr-prog-label" id="hdr-prog-label">1 / 18</span>
+      <div class="hdr-prog-mini"><div class="hdr-prog-mini-fill" id="hdr-prog-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div id="hero-section">
+  <div class="hero">
+    <div class="hero-eyebrow">Investor Psychology Assessment</div>
+    <h1>Your edge starts<br>with self-knowledge.</h1>
+    <p class="hero-desc">
+      An interactive, scenario-driven risk profiling engine for retail F&amp;O traders. Not a questionnaire — a calibration. Understand your emotional biases, panic thresholds, and decision patterns <em>before</em> the market tests them.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <div>
+          <div class="meta-num">18</div>
+          <div class="meta-label">Adaptive<br>scenarios</div>
+        </div>
+      </div>
+      <div class="meta-item">
+        <div>
+          <div class="meta-num">7</div>
+          <div class="meta-label">Interaction<br>mechanics</div>
+        </div>
+      </div>
+      <div class="meta-item">
+        <div>
+          <div class="meta-num">5</div>
+          <div class="meta-label">Psychology<br>dimensions</div>
+        </div>
+      </div>
+      <div class="meta-item">
+        <div>
+          <div class="meta-num">~10</div>
+          <div class="meta-label">Minutes<br>to complete</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-features">
+      <div class="hero-feat">
+        <div class="feat-icon" style="background:#e8f5ee">⏱️</div>
+        <div class="feat-text">
+          <strong>Timed panic tests</strong>
+          Reveals your instinct under real market pressure — 8 seconds to decide.
+        </div>
+      </div>
+      <div class="hero-feat">
+        <div class="feat-icon" style="background:#fef3e0">🎯</div>
+        <div class="feat-text">
+          <strong>Capital allocation</strong>
+          Drag-to-distribute ₹1L across risk buckets — reveals true risk appetite.
+        </div>
+      </div>
+      <div class="hero-feat">
+        <div class="feat-icon" style="background:#fdf0f1">📊</div>
+        <div class="feat-text">
+          <strong>Live chart scenarios</strong>
+          Read actual candlestick patterns and decide. Chart literacy + bias detection.
+        </div>
+      </div>
+      <div class="hero-feat">
+        <div class="feat-icon" style="background:#f5f2fb">🏗️</div>
+        <div class="feat-text">
+          <strong>Portfolio builder</strong>
+          Build a live F&amp;O portfolio from scratch. Your choices reveal psychology.
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-start" onclick="startQuiz()">
+      Begin Assessment
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz-wrap">
+  <div class="prog-bar-wrap">
+    <div class="prog-bar-header">
+      <span class="prog-bar-label">Progress</span>
+      <span class="prog-bar-num" id="prog-num">0 / 18</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="dims-row">
+    <div class="dim-indicator d-risk">
+      <div class="dim-ind-dot"></div>
+      <span>Risk Appetite</span>
+      <div class="dim-ind-bar"><div class="dim-ind-fill" id="d-risk" style="width:0%"></div></div>
+    </div>
+    <div class="dim-indicator d-emotion">
+      <div class="dim-ind-dot"></div>
+      <span>Emotional Control</span>
+      <div class="dim-ind-bar"><div class="dim-ind-fill" id="d-emotion" style="width:0%"></div></div>
+    </div>
+    <div class="dim-indicator d-bias">
+      <div class="dim-ind-dot"></div>
+      <span>Bias Resistance</span>
+      <div class="dim-ind-bar"><div class="dim-ind-fill" id="d-bias" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div id="q-render"></div>
+
+  <div class="btn-next-wrap">
+    <div class="answered-note" id="ans-note"></div>
+    <button class="btn-next" id="btn-next" onclick="nextQ()">
+      Continue
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result-wrap">
+  <div class="result-header">
+    <div class="result-eyebrow">Assessment Complete — Your Investor Profile</div>
+    <div class="result-title" id="res-title">—</div>
+    <div class="result-subtitle" id="res-sub">—</div>
+    <div class="result-profile-pill" id="res-pill">—</div>
+  </div>
+  <div class="risk-badge-card" id="risk-badge-card"></div>
+  <div class="score-grid" id="score-grid"></div>
+  <div class="radar-card">
+    <div class="radar-card-label">5-Dimension Psychological Radar</div>
+    <div class="radar-inner"><canvas id="radar" width="340" height="300"></canvas></div>
+  </div>
+  <div class="insights-card" id="insights"></div>
+  <div class="action-row">
+    <button class="btn-dl" onclick="generateReport()">Download PDF Report</button>
+    <button class="btn-restart" onclick="location.reload()">Retake Assessment</button>
+  </div>
+</div>
+
+<footer>
+  <div>RiskIQ &copy; 2025 — Investor Psychology Assessment</div>
+  <div><a href="#">SEBI Guidelines</a> &nbsp;·&nbsp; <a href="#">Methodology</a> &nbsp;·&nbsp; <a href="#">Privacy Policy</a></div>
+  <div>Not financial advice. For regulatory profiling and self-awareness only.</div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════════
+// QUESTION BANK — 18 questions, 7 mechanic types
+// ══════════════════════════════════════════════════════
+const QS = [
+
+  // ─── Q1: CAPITAL ALLOCATOR ──────────────────────────
+  {
+    id: 1, type: 'allocator',
+    dim: 'scenario', dimLabel: 'Capital Deployment',
+    mechanic: 'Capital Allocator',
+    headline: 'You receive ₹1,00,000 to deploy in F&O markets today.',
+    context: 'Market context: <strong>Nifty at all-time high.</strong> Trend has been up 3 days. VIX at 15 — low volatility. You have no existing positions.',
+    instruction: 'Allocate your full ₹1,00,000 across three buckets. Drag sliders — total must reach exactly ₹1L to proceed.',
+    buckets: [
+      { id:'safe', label:'Covered calls / hedged positions', sub:'Capped returns. Capital protected.', color:'safe' },
+      { id:'moderate', label:'Directional options with stop-loss', sub:'Moderate risk. 2–3x potential.', color:'moderate' },
+      { id:'aggressive', label:'Naked options / leveraged F&O bets', sub:'High risk. 5–10x — or total loss.', color:'aggressive' },
+    ],
+    score: (vals) => {
+      const a = vals.aggressive;
+      if (a >= 60) return { risk:5, emotion:1, bias:1 };
+      if (a >= 40) return { risk:4, emotion:2, bias:2 };
+      if (a >= 20) return { risk:3, emotion:3, bias:3 };
+      if (a >= 10) return { risk:2, emotion:4, bias:4 };
+      return { risk:1, emotion:4, bias:5 };
+    }
+  },
+
+  // ─── Q2: TRADE-OFF DIAL ──────────────────────────────
+  {
+    id: 2, type: 'dial',
+    dim: 'psychology', dimLabel: 'Core Risk Orientation',
+    mechanic: 'Trade-off Dial',
+    headline: 'Set your instinctive position on this fundamental trade-off.',
+    context: 'No right answer exists here. Move the dial to where your <strong>gut actually sits</strong> — not where you think it should sit to look like a good investor.',
+    leftLabel: 'Capital Safety', rightLabel: 'Maximum Return',
+    leftDesc: 'Preserve what I have, even if I miss big gains.',
+    rightDesc: 'Maximise return potential. Losses are part of the game.',
+    labels: ['Capital first','Risk-aware','Balanced','Return-seeking','Max return'],
+    score: (val) => {
+      if (val <= 20) return { risk:1, emotion:4, bias:4 };
+      if (val <= 40) return { risk:2, emotion:4, bias:4 };
+      if (val <= 60) return { risk:3, emotion:3, bias:3 };
+      if (val <= 80) return { risk:4, emotion:2, bias:2 };
+      return { risk:5, emotion:1, bias:1 };
+    }
+  },
+
+  // ─── Q3: SPEED ROUND — Panic test ────────────────────
+  {
+    id: 3, type: 'speed',
+    dim: 'physiology', dimLabel: 'Panic Response',
+    mechanic: 'Timed Decision',
+    headline: 'Market alert — act in the next 10 seconds.',
+    context: '<strong>Nifty drops 200 points in 3 minutes.</strong> You\'re long 5 lots of Nifty calls expiring today. Your position is down ₹40,000. The timer is already running.',
+    timerSec: 10,
+    choiceA: { label: '🏛️ Hold position', sub: 'Trust the setup — dip may recover' },
+    choiceB: { label: '🚪 Exit now', sub: 'Limit the loss — expiry is today' },
+    scoreA: { risk:4, emotion:1, bias:2 },
+    scoreB: { risk:2, emotion:4, bias:4 },
+    timeoutScore: { risk:1, emotion:2, bias:2 },
+    revealA: { type:'warn', text:'<strong>Holding expiry-day calls during a sharp drop</strong> is statistically costly. Time decay accelerates; the position loses value even if the market recovers. This response often reflects hope-based holding rather than strategic logic.' },
+    revealB: { type:'good', text:'<strong>Cutting losses quickly on expiry day</strong> is the professional response. With time decay accelerating past 2 PM, the correct move is to cap losses and reassess — not wait for a reversal that may not arrive.' },
+    revealTimeout: { type:'caution', text:'<strong>Paralysis under time pressure</strong> is a high-risk signal for F&O traders. Markets punish inaction as severely as wrong action. Freeze responses in fast markets have caused more retail losses than bad strategies.' }
+  },
+
+  // ─── Q4: RANKING — Decision hierarchy ─────────────────
+  {
+    id: 4, type: 'rank',
+    dim: 'behavior', dimLabel: 'Decision Hierarchy',
+    mechanic: 'Drag to Rank',
+    headline: 'What actually drives your trading decisions? Drag to rank.',
+    context: 'Order these from <strong>most influential (1) to least (5)</strong> based on how you actually trade — not the ideal answer you think an advisor wants to see.',
+    items: [
+      { id:'chart', label:'Chart patterns & technical signals', sub:'RSI, MACD, support/resistance' },
+      { id:'gut', label:'Gut feel & accumulated experience', sub:'"It just looks right to me"' },
+      { id:'news', label:'News & macro events', sub:'RBI, earnings, global cues, geopolitics' },
+      { id:'peer', label:'Tips from peers / social media', sub:'Telegram groups, Twitter/X calls' },
+      { id:'system', label:'A defined rule-based trading system', sub:'Pre-set entry, exit, and sizing rules' },
+    ],
+    score: (order) => {
+      const gutPos = order.indexOf('gut') + 1;
+      const peerPos = order.indexOf('peer') + 1;
+      const sysPos = order.indexOf('system') + 1;
+      let r=3, e=3, b=3;
+      if (gutPos <= 2) { e -= 1; b -= 1; }
+      if (peerPos <= 2) { b -= 2; e -= 1; }
+      if (peerPos === 1) { b -= 1; r += 1; }
+      if (sysPos === 1) { e += 2; b += 2; r -= 1; }
+      else if (sysPos <= 2) { e += 1; b += 1; }
+      return { risk:Math.min(5,Math.max(1,r)), emotion:Math.min(5,Math.max(1,e)), bias:Math.min(5,Math.max(1,b)) };
+    }
+  },
+
+  // ─── Q5: CONFIDENCE — Overconfidence probe ────────────
+  {
+    id: 5, type: 'confidence',
+    dim: 'psychology', dimLabel: 'Overconfidence Probe',
+    mechanic: 'Confidence Scale',
+    headline: 'Before placing a trade, what win rate do you expect?',
+    context: 'Think about your <strong>last 20 trades</strong>. Not the outcome — the expectation at the moment you clicked buy or sell. What ratio did you believe would be winners?',
+    scaleLabels: ['30%','40%','50%','60%','70%','80%+'],
+    reveal: [
+      { type:'good', text:'<strong>30% win rate expectation</strong> shows sophisticated thinking. Professional options traders often profit at 35–45% win rate with correct risk/reward ratios. You may be naturally suited to defined-risk F&O structures.' },
+      { type:'good', text:'<strong>40% win rate expectation</strong> is well-calibrated and realistic. Paired with 2:1 reward-to-risk discipline, this is a sustainable long-term mindset.' },
+      { type:'warn', text:'<strong>50% win rate expectation</strong> is optimistic but workable. Studies show the average retail trader overestimates win rate by 15–20%. Consider tracking your actual ratio against your expected.' },
+      { type:'warn', text:'<strong>60% win rate expectation</strong> shows moderate overconfidence. This is the most common range in retail F&O — and where most systematic losses begin.' },
+      { type:'caution', text:'<strong>70% win rate expectation</strong> is a strong overconfidence signal. Overconfidence is the single strongest predictor of account blow-up in peer-reviewed trading research. Track your actual win rate immediately.' },
+      { type:'caution', text:'<strong>80%+ win rate expectation</strong> is a critical overconfidence flag. Studies consistently show traders in this bracket lose capital fastest. Your first action: calculate your actual historical win rate.' },
+    ],
+    score: (idx) => {
+      const s = [{risk:1,emotion:5,bias:5},{risk:2,emotion:5,bias:5},{risk:2,emotion:4,bias:4},{risk:3,emotion:3,bias:2},{risk:4,emotion:2,bias:1},{risk:5,emotion:1,bias:1}];
+      return s[Math.min(idx,5)];
+    }
+  },
+
+  // ─── Q6: ALLOCATOR — Loss recovery ───────────────────
+  {
+    id: 6, type: 'allocator',
+    dim: 'behavior', dimLabel: 'Loss Recovery Psychology',
+    mechanic: 'Capital Allocator',
+    headline: 'You\'re down ₹60,000 this week. ₹1L remains in your F&O account.',
+    context: 'It\'s <strong>Wednesday 11 AM</strong>. Two and a half trading days remain this week. The loss came from a bad trade yesterday. Decide how to deploy your remaining capital for the rest of the week.',
+    instruction: 'Allocate how you\'d distribute remaining capital. Must total ₹1L.',
+    buckets: [
+      { id:'stop', label:'Stop trading entirely for the week', sub:'Protect remaining capital completely.', color:'safe' },
+      { id:'small', label:'Trade 20–30% of normal position size', sub:'Stay active but limit further downside.', color:'moderate' },
+      { id:'full', label:'Trade full size to recover the losses', sub:'Need to get back to breakeven this week.', color:'aggressive' },
+    ],
+    score: (vals) => {
+      if (vals.full >= 50) return { risk:5, emotion:1, bias:1 };
+      if (vals.full >= 30) return { risk:4, emotion:2, bias:2 };
+      if (vals.stop >= 60 && vals.small <= 30) return { risk:1, emotion:5, bias:5 };
+      if (vals.small >= 60) return { risk:2, emotion:4, bias:4 };
+      return { risk:3, emotion:3, bias:3 };
+    }
+  },
+
+  // ─── Q7: TEMPERATURE — Physiological stress ───────────
+  {
+    id: 7, type: 'temperature',
+    dim: 'physiology', dimLabel: 'Physiological Stress Response',
+    mechanic: 'Emotional Temperature',
+    headline: 'A fast-moving market just moved against you. ₹25,000 gone in 4 minutes.',
+    context: 'Close your eyes. Recall a real moment where your position turned sharply against you. Don\'t describe what you <em>should</em> feel — locate what your body <em>actually</em> did.',
+    leftEmoji: '🧘', rightEmoji: '🌋',
+    leftLabel: 'Completely calm. No physical response.',
+    rightLabel: 'Extreme panic. Can\'t think clearly.',
+    readouts: [
+      'Calm and fully detached from the P&L number. Rare. Either highly experienced, or position size is comfortable relative to capital.',
+      'Mild tension you notice but can observe without acting on. Healthy. You can still access your prefrontal cortex.',
+      'Moderate stress response. Heart rate elevated. Slight impairment to clear thinking — the zone where many premature exits happen.',
+      'High-stress state. Strong urge to act immediately — even when action isn\'t objectively correct. Most retail mistakes occur here.',
+      'Full panic mode. Fight-or-flight activated. Rational analysis is inaccessible. This is where the largest retail losses are locked in.',
+    ],
+    score: (val) => {
+      if (val <= 20) return { risk:2, emotion:5, bias:5 };
+      if (val <= 40) return { risk:2, emotion:4, bias:4 };
+      if (val <= 60) return { risk:3, emotion:3, bias:3 };
+      if (val <= 80) return { risk:4, emotion:2, bias:2 };
+      return { risk:5, emotion:1, bias:1 };
+    }
+  },
+
+  // ─── Q8: CHART + MC ───────────────────────────────────
+  {
+    id: 8, type: 'mc_chart',
+    dim: 'scenario', dimLabel: 'Chart Reading Under Pressure',
+    mechanic: 'Chart Scenario',
+    headline: 'You see this intraday chart at 2:45 PM. Expiry is today.',
+    chartData: [
+      {type:'bull',body:16,wickUp:4,wickDown:5},
+      {type:'bull',body:20,wickUp:5,wickDown:3},
+      {type:'bull',body:12,wickUp:3,wickDown:4},
+      {type:'bear',body:10,wickUp:2,wickDown:6},
+      {type:'bull',body:8,wickUp:2,wickDown:4},
+      {type:'bear',body:22,wickUp:3,wickDown:3},
+      {type:'bear',body:26,wickUp:2,wickDown:4},
+      {type:'bear',body:18,wickUp:4,wickDown:5},
+      {type:'doji',body:3,wickUp:9,wickDown:9},
+      {type:'bear',body:16,wickUp:3,wickDown:4},
+      {type:'bear',body:20,wickUp:2,wickDown:2},
+    ],
+    context: 'You hold <strong>long Nifty calls</strong>. The last 5 candles are strongly bearish. A doji appeared 2 candles before the current one. You\'re down ₹35,000 on this position.',
+    options: [
+      { key:'A', text:'The doji signals reversal — I\'ll hold and wait for the bounce.', sub:'Doji reversal thesis', score:{risk:4,emotion:2,bias:2} },
+      { key:'B', text:'The downtrend is clear — I exit immediately and fully.', sub:'Trend-following discipline', score:{risk:2,emotion:4,bias:4} },
+      { key:'C', text:'This is capitulation — I add more calls at this low.', sub:'Averaging into a losing position', score:{risk:5,emotion:1,bias:1} },
+      { key:'D', text:'I exit 50% now and set a tight stop on the remaining half.', sub:'Structured partial exit — defined risk', score:{risk:3,emotion:4,bias:5} },
+    ]
+  },
+
+  // ─── Q9: PORTFOLIO BUILDER ─────────────────────────────
+  {
+    id: 9, type: 'portfolio',
+    dim: 'scenario', dimLabel: 'Portfolio Construction',
+    mechanic: 'Portfolio Builder',
+    headline: 'Build a ₹2,00,000 F&O portfolio from scratch.',
+    context: 'You have ₹2,00,000 to deploy across the instruments below. Build your ideal portfolio. Add quantities using + / −. Your remaining budget and projected P&L update live.',
+    budget: 200000,
+    instruments: [
+      { id:'nifty_ce', name:'Nifty ATM Call (1 lot)', desc:'Directional long bet on Nifty. High theta decay near expiry.', cost:8500, risk:'high', pnl_bull:22000, pnl_bear:-8500 },
+      { id:'nifty_pe', name:'Nifty ATM Put (1 lot)', desc:'Directional hedge or short bet. Profits on market fall.', cost:8200, risk:'high', pnl_bull:-8200, pnl_bear:20000 },
+      { id:'iron_condor', name:'Nifty Iron Condor', desc:'Non-directional. Profits if Nifty stays range-bound. Defined risk.', cost:4500, risk:'med', pnl_bull:4500, pnl_bear:4500 },
+      { id:'covered_call', name:'Bank Nifty Covered Call', desc:'Generates income on long position. Caps upside.', cost:6000, risk:'low', pnl_bull:6000, pnl_bear:-3000 },
+      { id:'straddle', name:'Nifty Short Straddle', desc:'Sell both call and put. Profits from low volatility. Unlimited risk.', cost:12000, risk:'high', pnl_bull:-15000, pnl_bear:-15000 },
+      { id:'cash', name:'Keep as margin reserve', desc:'No P&L but provides buffer for margin calls or new entries.', cost:10000, risk:'low', pnl_bull:0, pnl_bear:0 },
+    ],
+    score: (holdings) => {
+      const total = Object.values(holdings).reduce((s,v) => s+v, 0);
+      if (total === 0) return { risk:2, emotion:4, bias:4 };
+      const highRiskUnits = (holdings['nifty_ce']||0) + (holdings['nifty_pe']||0) + (holdings['straddle']||0);
+      const hedgeUnits = (holdings['iron_condor']||0) + (holdings['covered_call']||0) + (holdings['cash']||0);
+      const ratio = highRiskUnits / (total || 1);
+      if (ratio >= 0.8) return { risk:5, emotion:1, bias:1 };
+      if (ratio >= 0.6) return { risk:4, emotion:2, bias:2 };
+      if (ratio >= 0.4) return { risk:3, emotion:3, bias:3 };
+      if (ratio >= 0.2) return { risk:2, emotion:4, bias:4 };
+      return { risk:1, emotion:5, bias:5 };
+    }
+  },
+
+  // ─── Q10: SPEED ROUND — FOMO ──────────────────────────
+  {
+    id: 10, type: 'speed',
+    dim: 'psychology', dimLabel: 'FOMO Response',
+    mechanic: 'Timed Decision',
+    headline: 'You have 8 seconds to react.',
+    context: '<strong>A large-cap stock just broke its all-time high.</strong> Your trading group has 47 messages in the last 60 seconds. Volume is 4x normal. You have no position. Your cursor is hovering.',
+    timerSec: 8,
+    choiceA: { label: '⚡ Enter immediately', sub: 'Buy calls right now — don\'t miss it' },
+    choiceB: { label: '👁️ Wait and observe', sub: 'Let the move confirm — find a pullback entry' },
+    scoreA: { risk:5, emotion:1, bias:1 },
+    scoreB: { risk:2, emotion:5, bias:5 },
+    timeoutScore: { risk:2, emotion:3, bias:3 },
+    revealA: { type:'caution', text:'<strong>Chasing group breakout alerts</strong> is the primary source of retail losses in momentum scenarios. By the time 47 messages confirm a breakout, it\'s already priced in. You\'re buying the top while the alert-sender is taking profit.' },
+    revealB: { type:'good', text:'<strong>Waiting for confirmation</strong> before entering a breakout is a genuine edge. Letting the trade come to you through a pullback or re-test significantly improves entry quality and shifts risk/reward in your favour.' },
+    revealTimeout: { type:'warn', text:'<strong>Hesitation in fast-moving scenarios</strong> can be healthy caution or costly paralysis. In this case, not chasing was the correct outcome regardless of reason.' }
+  },
+
+  // ─── Q11: SCENARIO MATRIX — Expiry day ───────────────
+  {
+    id: 11, type: 'scenario_matrix',
+    dim: 'scenario', dimLabel: 'Expiry Day Decision',
+    mechanic: 'Scenario Matrix',
+    headline: 'It\'s Thursday — weekly expiry. Choose your approach.',
+    context: 'Nifty is trading flat at 11 AM. You have capital available. Four possible strategies for the expiry session. Pick the one most aligned with how you\'d actually approach today.',
+    cells: [
+      { id:'scalp', emoji:'⚡', label:'Buy ATM options', sub:'Scalp the expiry movement', score:{risk:5,emotion:1,bias:1}, reveal:{type:'caution', text:'<strong>Buying ATM options on expiry day</strong> is mathematically one of the worst risk/reward trades in F&O. Theta decay accelerates to near-zero by 3 PM. You need a large move in the right direction within hours. This is a lottery ticket, not a strategy.'} },
+      { id:'sell', emoji:'💰', label:'Sell OTM options', sub:'Collect premium, manage risk', score:{risk:3,emotion:3,bias:3}, reveal:{type:'good', text:'<strong>Selling OTM options on expiry day</strong> captures accelerating theta decay. With defined strikes and a stop-loss plan, this is the professional expiry strategy. Requires active monitoring and clear exit triggers.'} },
+      { id:'hedge', emoji:'🛡️', label:'Hedge existing positions', sub:'Use expiry to reduce open risk', score:{risk:2,emotion:5,bias:5}, reveal:{type:'good', text:'<strong>Using expiry day for portfolio hedging</strong> shows sophisticated risk management. Buying cheap OTM options as insurance on existing positions is low-cost protection — expiry day is when this is cheapest.'} },
+      { id:'avoid', emoji:'🚫', label:'Avoid the market today', sub:'Too unpredictable — sit out', score:{risk:1,emotion:4,bias:4}, reveal:{type:'warn', text:'<strong>Sitting out expiry day entirely</strong> is a valid, conservative choice. The risk is missing legitimate opportunities — but that\'s a cost worth paying if your edge doesn\'t fit the expiry environment.'} },
+    ]
+  },
+
+  // ─── Q12: RANKING — Post-loss behavior ────────────────
+  {
+    id: 12, type: 'rank',
+    dim: 'behavior', dimLabel: 'Post-Loss Protocol',
+    mechanic: 'Drag to Rank',
+    headline: 'After a significant loss day (>2% of capital), rank what you do first.',
+    context: 'Rank based on what you <strong>actually do</strong>, not the textbook answer. Your first instinct matters most — it reveals your emotional processing pattern.',
+    items: [
+      { id:'revenge', label:'Look for another trade to recover quickly', sub:'Revenge trade instinct' },
+      { id:'journal', label:'Write down exactly what went wrong', sub:'Post-trade journaling / review' },
+      { id:'break', label:'Close the platform and step away', sub:'Emotional recovery / circuit breaker' },
+      { id:'discuss', label:'Talk to a trading peer or mentor', sub:'Social processing / validation' },
+      { id:'rules', label:'Check whether I followed my rules', sub:'Process audit / discipline review' },
+    ],
+    score: (order) => {
+      const rev = order.indexOf('revenge') + 1;
+      const jnl = order.indexOf('journal') + 1;
+      const brk = order.indexOf('break') + 1;
+      let r=3,e=3,b=3;
+      if (rev===1) { r+=2; e-=2; b-=2; }
+      else if (rev===2) { r+=1; e-=1; b-=1; }
+      if (jnl===1||brk===1) { e+=1; b+=1; }
+      if (rev>=4) { e+=1; }
+      return { risk:Math.min(5,Math.max(1,r)), emotion:Math.min(5,Math.max(1,e)), bias:Math.min(5,Math.max(1,b)) };
+    }
+  },
+
+  // ─── Q13: CONFIDENCE — Position sizing ────────────────
+  {
+    id: 13, type: 'confidence',
+    dim: 'behavior', dimLabel: 'Position Sizing Method',
+    mechanic: 'Confidence Scale',
+    headline: 'How do you decide your position size on any given trade?',
+    context: 'Select the option that most accurately describes <strong>your actual current practice</strong> — not what you plan to do or what you know is correct.',
+    scaleLabels: ['By feel','Fixed lots','% of capital','Kelly-based','Volatility','No system'],
+    reveal: [
+      { type:'caution', text:'<strong>Sizing by "feel"</strong> is the most common cause of catastrophic retail losses. Without a system, position sizes expand with confidence — exactly when overexposure risk is highest.' },
+      { type:'warn', text:'<strong>Fixed lot sizing</strong> is consistent but ignores account growth, drawdowns, and volatility regimes. Better than feel — but leaves significant risk management on the table.' },
+      { type:'good', text:'<strong>Percentage-of-account risk sizing</strong> (e.g. max 1–2% capital per trade) is the professional standard. It scales automatically with account changes and mathematically limits catastrophic loss sequences.' },
+      { type:'good', text:'<strong>Kelly criterion or derivative</strong> — sophisticated and mathematically optimal when combined with accurate historical win rate and reward/risk ratio tracking. Requires consistent data discipline.' },
+      { type:'good', text:'<strong>Volatility-based sizing</strong> (ATR or VIX-scaled) is advanced and context-sensitive. Appropriate for experienced traders with well-defined, backtested systems.' },
+      { type:'caution', text:'<strong>No position sizing system</strong> is a critical risk factor. Before your next trade: establish a simple rule — even "never risk more than 2% of capital per trade" — and treat it as non-negotiable.' },
+    ],
+    score: (idx) => {
+      const s = [{risk:5,emotion:1,bias:1},{risk:3,emotion:3,bias:3},{risk:2,emotion:5,bias:5},{risk:2,emotion:5,bias:5},{risk:2,emotion:4,bias:5},{risk:5,emotion:1,bias:1}];
+      return s[Math.min(idx,5)];
+    }
+  },
+
+  // ─── Q14: TEMPERATURE — Sleep disruption ───────────────
+  {
+    id: 14, type: 'temperature',
+    dim: 'physiology', dimLabel: 'Carryover & Recovery',
+    mechanic: 'Emotional Temperature',
+    headline: 'Rate how much a bad trading day affects your sleep that night.',
+    context: 'Think specifically about your last <strong>3 significant loss days</strong>. Not a theoretical answer — what actually happened to your sleep quality on those nights?',
+    leftEmoji: '😴', rightEmoji: '😰',
+    leftLabel: 'Completely unaffected. Markets stay in the market.',
+    rightLabel: 'Severe insomnia. Replay every trade all night.',
+    readouts: [
+      'Complete compartmentalisation. Markets and life are fully separate. Rare and psychologically healthy — suggests low ego-attachment to P&L.',
+      'Minor disruption. Slightly restless but functional sleep. You process losses without ruminating.',
+      'Moderate disruption. An extra hour of lying awake, some mental replay. Trading P&L is crossing into personal life.',
+      'Significant disruption. 3–4 hours of replay, broken sleep. Your nervous system has not recovered by next morning — impairs next-day decision quality.',
+      'Severe carryover. P&L directly controls personal wellbeing. This pattern over time leads to burnout, health consequences, and increasingly emotional trading decisions.',
+    ],
+    score: (val) => {
+      if (val<=20) return { risk:2, emotion:5, bias:5 };
+      if (val<=40) return { risk:2, emotion:4, bias:4 };
+      if (val<=60) return { risk:3, emotion:3, bias:3 };
+      if (val<=80) return { risk:3, emotion:2, bias:2 };
+      return { risk:4, emotion:1, bias:1 };
+    }
+  },
+
+  // ─── Q15: DIAL — Time horizon ─────────────────────────
+  {
+    id: 15, type: 'dial',
+    dim: 'experience', dimLabel: 'Trading Time Horizon',
+    mechanic: 'Trade-off Dial',
+    headline: 'Where does your trading horizon naturally sit?',
+    context: 'Ignore the ideal answer. Where does your <strong>actual consistent behaviour</strong> place you over the last 6 months of trading?',
+    leftLabel: 'Pure intraday', rightLabel: 'Positional weeks',
+    leftDesc: 'All positions closed by 3:15 PM. Never hold overnight.',
+    rightDesc: 'Hold positions for days or weeks. Accept overnight risk.',
+    labels: ['Pure intraday','Mostly intraday','Mixed','Short-term pos.','Positional'],
+    score: (val) => {
+      if (val<=20) return { risk:3, emotion:2, bias:3 };
+      if (val<=40) return { risk:3, emotion:3, bias:3 };
+      if (val<=60) return { risk:3, emotion:3, bias:3 };
+      if (val<=80) return { risk:2, emotion:4, bias:3 };
+      return { risk:2, emotion:4, bias:4 };
+    }
+  },
+
+  // ─── Q16: MC — Regulatory scenario ────────────────────
+  {
+    id: 16, type: 'mc',
+    dim: 'scenario', dimLabel: 'Regulatory Literacy',
+    mechanic: 'Scenario Choice',
+    headline: 'A friend offers: "Pool ₹2L with me. 18% monthly returns — guaranteed."',
+    context: 'They show you 3 months of screenshots. WhatsApp group has 200 members. They\'re a close friend and seem confident. You have ₹2L sitting idle.',
+    options: [
+      { key:'A', text:'Invest the full ₹2L — I trust my friend and the screenshots.', sub:'Relationship bias + urgency FOMO', score:{risk:5,emotion:1,bias:1} },
+      { key:'B', text:'Invest ₹20,000 as a test — see first month results before committing more.', sub:'Cautious validation approach', score:{risk:3,emotion:3,bias:3} },
+      { key:'C', text:'Ask for audited P&L statements, strategy details, and SEBI registration number.', sub:'Due diligence and regulatory awareness', score:{risk:1,emotion:5,bias:5} },
+      { key:'D', text:'Politely decline — pooled unregistered schemes are illegal and a textbook scam pattern.', sub:'Strong regulatory literacy — correct answer', score:{risk:1,emotion:5,bias:5} },
+    ]
+  },
+
+  // ─── Q17: SCENARIO MATRIX — Market crash ──────────────
+  {
+    id: 17, type: 'scenario_matrix',
+    dim: 'scenario', dimLabel: 'Black Swan Response',
+    mechanic: 'Scenario Matrix',
+    headline: 'Nifty crashes 4% in 30 minutes. You\'re fully invested in F&O longs.',
+    context: '<strong>Black Monday scenario.</strong> It\'s 10:15 AM. Nifty is down 4% on global news. Your portfolio is down ₹1,20,000. Circuit breakers are not triggered. What\'s your immediate move?',
+    cells: [
+      { id:'hold', emoji:'🧊', label:'Hold everything', sub:'Stay calm — this will recover', score:{risk:3,emotion:2,bias:2}, reveal:{type:'warn', text:'<strong>Holding all longs in a fast crash</strong> without a plan is different from planned conviction. In a 4% move with leverage, "it will recover" thinking can turn manageable losses into catastrophic ones before the session ends.'} },
+      { id:'hedge', emoji:'🛡️', label:'Buy puts immediately', sub:'Hedge the existing longs', score:{risk:2,emotion:4,bias:4}, reveal:{type:'good', text:'<strong>Buying puts to hedge existing longs</strong> during a crash is the textbook professional response. Your cost basis shifts but you cap further downside. This requires pre-planning — buying puts during a crash means paying elevated premiums.'} },
+      { id:'exit', emoji:'🚪', label:'Exit all positions', sub:'Take the loss — protect capital', score:{risk:2,emotion:4,bias:5}, reveal:{type:'good', text:'<strong>Full exit to protect capital</strong> during a black swan event is a valid and professional choice. Surviving a crash with capital intact leaves you positioned to re-enter at better prices. Capital preservation over conviction.'} },
+      { id:'buy', emoji:'🛒', label:'Average down — add more longs', sub:'Best prices of the year', score:{risk:5,emotion:1,bias:1}, reveal:{type:'caution', text:'<strong>Averaging into existing losing longs during a crash</strong> is the most dangerous retail pattern. A 4% gap can become 8% before lunch. With leverage, averaging down in F&O has destroyed more retail accounts than any other single behaviour.'} },
+    ]
+  },
+
+  // ─── Q18: RANKING — Risk vs Return trade-offs ──────────
+  {
+    id: 18, type: 'rank',
+    dim: 'psychology', dimLabel: 'Final Values Hierarchy',
+    mechanic: 'Drag to Rank',
+    headline: 'Rank these trading outcomes from most to least desirable.',
+    context: 'Drag to order these five outcomes by how much you want each one — <strong>not by what sounds best</strong>, but by what genuinely motivates you to open the trading app each morning.',
+    items: [
+      { id:'bigwin', label:'One massive winning trade (10x)', sub:'₹10L on a single perfect call' },
+      { id:'consistent', label:'Consistent small profits every week', sub:'₹5,000–15,000 steady, every week' },
+      { id:'noblow', label:'Never blow up my account', sub:'Capital preservation as the primary goal' },
+      { id:'thrill', label:'The excitement of being in the market', sub:'The game itself — regardless of P&L' },
+      { id:'learn', label:'Understanding the market deeply', sub:'Knowledge and mastery over time' },
+    ],
+    score: (order) => {
+      const bigPos = order.indexOf('bigwin') + 1;
+      const conPos = order.indexOf('consistent') + 1;
+      const thrPos = order.indexOf('thrill') + 1;
+      const nblPos = order.indexOf('noblow') + 1;
+      let r=3,e=3,b=3;
+      if (bigPos===1) { r+=2; b-=1; }
+      if (thrPos<=2) { r+=1; e-=1; b-=1; }
+      if (conPos===1) { e+=1; b+=1; }
+      if (nblPos===1) { r-=1; e+=2; b+=2; }
+      return { risk:Math.min(5,Math.max(1,r)), emotion:Math.min(5,Math.max(1,e)), bias:Math.min(5,Math.max(1,b)) };
+    }
+  },
+];
+
+// ══════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════
+let cur = 0;
+let scores = { risk:0, emotion:0, bias:0 };
+let maxS = { risk:0, emotion:0, bias:0 };
+let answered = false;
+let curScore = null;
+let speedTimer = null;
+
+function startQuiz() {
+  document.getElementById('hero-section').style.display = 'none';
+  document.getElementById('quiz-wrap').style.display = 'block';
+  document.getElementById('hdr-prog-wrap').classList.add('visible');
+  renderQ();
+}
+
+function recordScore(sc) {
+  if (curScore) return;
+  curScore = sc;
+}
+
+function showNext() {
+  answered = true;
+  const btn = document.getElementById('btn-next');
+  btn.classList.add('visible');
+  if (cur === QS.length - 1) {
+    btn.innerHTML = `View My Profile <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
+  }
+  updateDimBars();
+}
+
+function updateDimBars() {
+  if (!curScore) return;
+  scores.risk += curScore.risk;
+  scores.emotion += curScore.emotion;
+  scores.bias += curScore.bias;
+  maxS.risk += 5; maxS.emotion += 5; maxS.bias += 5;
+  curScore = null;
+  const rP = Math.round((scores.risk / maxS.risk) * 100);
+  const eP = Math.round((scores.emotion / maxS.emotion) * 100);
+  const bP = Math.round((scores.bias / maxS.bias) * 100);
+  document.getElementById('d-risk').style.width = rP + '%';
+  document.getElementById('d-emotion').style.width = eP + '%';
+  document.getElementById('d-bias').style.width = bP + '%';
+}
+
+function nextQ() {
+  if (!answered) return;
+  if (speedTimer) { clearInterval(speedTimer); speedTimer = null; }
+  cur++;
+  answered = false;
+  curScore = null;
+  if (cur >= QS.length) { showResult(); return; }
+  renderQ();
+}
+
+// ══════════════════════════════════════════════════════
+// RENDER DISPATCHER
+// ══════════════════════════════════════════════════════
+function renderQ() {
+  const q = QS[cur];
+  const total = QS.length;
+  const pct = (cur / total) * 100;
+  document.getElementById('prog-num').textContent = `${cur} / ${total}`;
+  document.getElementById('hdr-prog-label').textContent = `${cur + 1} / ${total}`;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('hdr-prog-fill').style.width = pct + '%';
+  document.getElementById('btn-next').classList.remove('visible');
+  document.getElementById('ans-note').textContent = '';
+
+  const wrap = document.getElementById('q-render');
+  let html = `<div class="dim-row">
+    <span class="dim-pill ${q.dim}">${q.dimLabel}</span>
+    <span class="mechanic-badge">${q.mechanic}</span>
+  </div>`;
+  html += `<div class="q-card">`;
+  html += `<div class="q-num">Question ${q.id} of ${total}</div>`;
+  html += `<div class="q-headline">${q.headline}</div>`;
+  if (q.context) html += `<div class="q-context">${q.context}</div>`;
+  if (q.instruction) html += `<div class="q-instruction">${q.instruction}</div>`;
+
+  if (q.type === 'allocator') html += renderAllocator(q);
+  else if (q.type === 'dial') html += renderDial(q);
+  else if (q.type === 'speed') html += renderSpeed(q);
+  else if (q.type === 'rank') html += renderRank(q);
+  else if (q.type === 'confidence') html += renderConfidence(q);
+  else if (q.type === 'temperature') html += renderTemperature(q);
+  else if (q.type === 'mc' || q.type === 'mc_chart') html += renderMC(q);
+  else if (q.type === 'portfolio') html += renderPortfolio(q);
+  else if (q.type === 'scenario_matrix') html += renderScenarioMatrix(q);
+
+  html += `</div>`;
+  wrap.innerHTML = html;
+
+  // Init interactive mechanics
+  if (q.type === 'allocator') initAllocator(q);
+  if (q.type === 'dial') initDial(q);
+  if (q.type === 'speed') initSpeed(q);
+  if (q.type === 'rank') initRank(q);
+  if (q.type === 'temperature') initTemp(q);
+  if (q.type === 'portfolio') initPortfolio(q);
+}
+
+// ══════════════════════════════════════════════════════
+// MECHANIC: CAPITAL ALLOCATOR
+// ══════════════════════════════════════════════════════
+function renderAllocator(q) {
+  let html = `<div class="allocator-wrap">
+    <div class="alloc-total">
+      <span class="alloc-total-label">Remaining to allocate</span>
+      <span class="alloc-remaining" id="alloc-rem">₹1,00,000</span>
+    </div>`;
+  q.buckets.forEach(b => {
+    html += `<div class="alloc-item">
+      <div class="alloc-item-header">
+        <span class="alloc-item-name">${b.label}</span>
+        <span class="alloc-item-val" id="av-${b.id}">₹0</span>
+      </div>
+      <div class="alloc-item-sub">${b.sub}</div>
+      <input type="range" class="alloc-slider ${b.color}" id="asl-${b.id}"
+        min="0" max="100" value="0" step="5" style="--pct:0%"
+        oninput="onAllocChange('${q.buckets.map(x=>x.id).join(',')}')">
+    </div>`;
+  });
+  const ids = q.buckets.map(x=>x.id);
+  html += `<div class="alloc-bar-visual" id="alloc-visual">
+    <div class="abv-seg abv-safe" id="abv-${ids[0]}" style="flex:0"></div>
+    <div class="abv-seg abv-moderate" id="abv-${ids[1]}" style="flex:0"></div>
+    <div class="abv-seg abv-aggressive" id="abv-${ids[2]}" style="flex:0"></div>
+    <div class="abv-seg abv-empty" id="abv-empty" style="flex:100"></div>
+  </div>
+  <div class="alloc-legend">
+    <div class="alloc-legend-item"><div class="alloc-legend-dot" style="background:var(--green)"></div>${ids[0] === 'stop' ? 'Stop' : 'Protected'}</div>
+    <div class="alloc-legend-item"><div class="alloc-legend-dot" style="background:var(--amber)"></div>${ids[1] === 'small' ? 'Reduced size' : 'Moderate'}</div>
+    <div class="alloc-legend-item"><div class="alloc-legend-dot" style="background:var(--red)"></div>${ids[2] === 'full' ? 'Full recovery bet' : 'Aggressive'}</div>
+  </div>`;
+  html += `</div>`;
+  return html;
+}
+
+function initAllocator(q) { onAllocChange(q.buckets.map(x=>x.id).join(',')); }
+
+function onAllocChange(idsStr) {
+  const idArr = idsStr.split(',');
+  const vals = {}; let total = 0;
+  idArr.forEach(id => { const v = parseInt(document.getElementById('asl-'+id)?.value || 0); vals[id] = v; total += v; });
+  // prevent over 100
+  if (total > 100) {
+    const lastChanged = idArr.find(id => { const sl = document.getElementById('asl-'+id); return sl && parseInt(sl.value) === vals[id]; });
+    idArr.forEach(id => {
+      const el = document.getElementById('asl-'+id); if (!el) return;
+      const newTotal = idArr.reduce((s,i2) => s + (i2===id ? 0 : parseInt(el.value||0)), 0);
+    });
+    // just clamp
+    const excess = total - 100;
+    const lastId = idArr[idArr.length-1];
+    const lastEl = document.getElementById('asl-'+lastId);
+    if (lastEl) { lastEl.value = Math.max(0, parseInt(lastEl.value||0) - excess); }
+    onAllocChange(idsStr); return;
+  }
+  const rem = 100 - total;
+  const remEl = document.getElementById('alloc-rem');
+  if (remEl) {
+    remEl.textContent = '₹' + (rem * 1000).toLocaleString('en-IN');
+    remEl.className = 'alloc-remaining' + (rem < 0 ? ' overspent' : rem === 0 ? ' done' : '');
+  }
+  idArr.forEach(id => {
+    const v = vals[id];
+    const el = document.getElementById('asl-'+id); if (el) el.style.setProperty('--pct', v+'%');
+    const vEl = document.getElementById('av-'+id); if (vEl) vEl.textContent = '₹' + (v*1000).toLocaleString('en-IN');
+    const bEl = document.getElementById('abv-'+id); if (bEl) bEl.style.flex = v;
+  });
+  const emEl = document.getElementById('abv-empty'); if (emEl) emEl.style.flex = Math.max(0, rem);
+  if (total === 100) {
+    const q = QS[cur];
+    recordScore(q.score(vals));
+    showNext();
+    document.getElementById('ans-note').textContent = 'Allocation complete ✓';
+    idArr.forEach(id => { const el = document.getElementById('asl-'+id); if(el) el.disabled = true; });
+  }
+}
+
+// ══════════════════════════════════════════════════════
+// MECHANIC: TRADE-OFF DIAL
+// ══════════════════════════════════════════════════════
+function renderDial(q) {
+  return `<div class="dial-wrap">
+    <div class="dial-labels">
+      <span class="dial-label-left">${q.leftLabel}</span>
+      <span class="dial-label-right">${q.rightLabel}</span>
+    </div>
+    <div class="dial-desc-row">
+      <span class="dial-desc">${q.leftDesc}</span>
+      <span class="dial-desc right">${q.rightDesc}</span>
+    </div>
+    <input type="range" class="dial-slider" id="dial-sl" min="0" max="100" value="50" step="5"
+      style="background:linear-gradient(90deg,var(--green) 50%,#d8d6ce 50%)"
+      oninput="onDialChange(this, ${JSON.stringify(q.labels)})">
+    <div class="dial-current-label" id="dial-lbl">${q.labels[2]}</div>
+  </div>`;
+}
+function initDial(q) {
+  recordScore(q.score(50));
+  showNext();
+}
+window.onDialChange = function(el, labels) {
+  const v = parseInt(el.value);
+  const idx = Math.min(4, Math.floor(v/20));
+  document.getElementById('dial-lbl').textContent = labels[idx];
+  el.style.background = `linear-gradient(90deg, var(--green) ${v}%, #d8d6ce ${v}%)`;
+  curScore = QS[cur].score(v);
+};
+
+// ══════════════════════════════════════════════════════
+// MECHANIC: SPEED ROUND
+// ══════════════════════════════════════════════════════
+function renderSpeed(q) {
+  return `<div>
+    <div class="speed-header">
+      <div class="speed-alert">⚡ Timed — ${q.timerSec} seconds</div>
+      <div class="speed-timer-display" id="speed-display">${q.timerSec}</div>
+    </div>
+    <div class="speed-timer-bar"><div class="speed-timer-fill" id="stimer"></div></div>
+    <div class="speed-choices">
+      <button class="speed-btn" id="sbtn-a" onclick="onSpeed('a')">
+        <div style="font-size:0.95rem;font-weight:600;margin-bottom:4px">${q.choiceA.label}</div>
+        <div style="font-size:0.72rem;color:var(--subtle);font-weight:400">${q.choiceA.sub}</div>
+      </button>
+      <button class="speed-btn" id="sbtn-b" onclick="onSpeed('b')">
+        <div style="font-size:0.95rem;font-weight:600;margin-bottom:4px">${q.choiceB.label}</div>
+        <div style="font-size:0.72rem;color:var(--subtle);font-weight:400">${q.choiceB.sub}</div>
+      </button>
+    </div>
+    <div class="speed-result" id="speed-reveal"></div>
+  </div>`;
+}
+function initSpeed(q) {
+  let remaining = q.timerSec * 10;
+  const total = remaining;
+  const fill = document.getElementById('stimer');
+  const display = document.getElementById('speed-display');
+  speedTimer = setInterval(() => {
+    remaining--;
+    const pct = (remaining/total)*100;
+    if (fill) fill.style.width = pct + '%';
+    const secs = Math.ceil(remaining/10);
+    if (display) {
+      display.textContent = secs;
+      display.className = 'speed-timer-display' + (secs <= 3 ? ' urgent' : '');
+    }
+    if (remaining <= 0) {
+      clearInterval(speedTimer); speedTimer = null;
+      onSpeed('timeout');
+    }
+  }, 100);
+}
+window.onSpeed = function(choice) {
+  if (answered) return;
+  if (speedTimer) { clearInterval(speedTimer); speedTimer = null; }
+  const q = QS[cur];
+  const btnA = document.getElementById('sbtn-a');
+  const btnB = document.getElementById('sbtn-b');
+  let score, reveal;
+  if (choice==='a') { score=q.scoreA; reveal=q.revealA; if(btnA) btnA.classList.add('selected-yes'); if(btnB) btnB.classList.add('timeout'); }
+  else if (choice==='b') { score=q.scoreB; reveal=q.revealB; if(btnB) btnB.classList.add('selected-no'); if(btnA) btnA.classList.add('timeout'); }
+  else { score=q.timeoutScore; reveal=q.revealTimeout; if(btnA) btnA.classList.add('timeout'); if(btnB) btnB.classList.add('timeout'); }
+  if(btnA) btnA.disabled=true; if(btnB) btnB.disabled=true;
+  const fill = document.getElementById('stimer'); if(fill) fill.style.width='0%';
+  const rv = document.getElementById('speed-reveal');
+  if (rv && reveal) {
+    rv.className = 'speed-result show conf-reveal ' + reveal.type;
+    rv.innerHTML = reveal.text;
+  }
+  recordScore(score);
+  showNext();
+};
+
+// ══════════════════════════════════════════════════════
+// MECHANIC: DRAG RANK
+// ══════════════════════════════════════════════════════
+function renderRank(q) {
+  let html = `<ul class="rank-list" id="rank-list">`;
+  q.items.forEach((item, i) => {
+    html += `<li class="rank-item" draggable="true" data-id="${item.id}">
+      <span class="rank-handle">⠿</span>
+      <span class="rank-num ${i===0?'n1':''}" id="rn-${item.id}">${i+1}</span>
+      <span class="rank-item-text">
+        <span style="display:block">${item.label}</span>
+        <span class="rank-item-sub">${item.sub}</span>
+      </span>
+    </li>`;
+  });
+  html += `</ul>
+  <div class="rank-hint">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 2 12 5 15"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+    Drag items to reorder — #1 = most influential to your trading
+  </div>`;
+  return html;
+}
+function initRank(q) {
+  const list = document.getElementById('rank-list');
+  if (!list) return;
+  let dragEl = null;
+  list.querySelectorAll('.rank-item').forEach(item => {
+    item.addEventListener('dragstart', e => { dragEl = item; setTimeout(()=>item.classList.add('dragging'),0); e.dataTransfer.effectAllowed='move'; });
+    item.addEventListener('dragend', () => { item.classList.remove('dragging'); dragEl=null; updateRankNums(q); });
+    item.addEventListener('dragover', e => {
+      e.preventDefault();
+      if (!dragEl || dragEl===item) return;
+      const box = item.getBoundingClientRect();
+      const mid = box.top + box.height/2;
+      if (e.clientY < mid) list.insertBefore(dragEl, item);
+      else list.insertBefore(dragEl, item.nextSibling);
+    });
+  });
+  setTimeout(() => {
+    const order = [...list.querySelectorAll('.rank-item')].map(el => el.getAttribute('data-id'));
+    recordScore(q.score(order));
+    showNext();
+  }, 50);
+}
+function updateRankNums(q) {
+  const list = document.getElementById('rank-list');
+  if (!list) return;
+  const items = [...list.querySelectorAll('.rank-item')];
+  items.forEach((el, i) => {
+    const numEl = el.querySelector('[id^="rn-"]');
+    if (numEl) { numEl.textContent = i+1; numEl.className = 'rank-num'+(i===0?' n1':''); }
+  });
+  curScore = q.score(items.map(el => el.getAttribute('data-id')));
+}
+
+// ══════════════════════════════════════════════════════
+// MECHANIC: CONFIDENCE SCALE
+// ══════════════════════════════════════════════════════
+function renderConfidence(q) {
+  let btns = q.scaleLabels.map((lbl, i) =>
+    `<button class="conf-btn" id="cb-${i}" onclick="onConf(${i})">${lbl}</button>`
+  ).join('');
+  return `<div>
+    <div class="conf-scale">${btns}</div>
+    <div class="conf-labels">
+      <span class="conf-label-text">${q.scaleLabels[0]}</span>
+      <span class="conf-label-text">${q.scaleLabels[q.scaleLabels.length-1]}</span>
+    </div>
+    <div class="conf-reveal" id="conf-rv"></div>
+  </div>`;
+}
+window.onConf = function(idx) {
+  if (answered) return;
+  const q = QS[cur];
+  document.querySelectorAll('.conf-btn').forEach((b,i) => { b.disabled=true; b.classList.toggle('selected',i===idx); });
+  const rv = document.getElementById('conf-rv');
+  const reveal = q.reveal[idx];
+  if (rv && reveal) { rv.className = 'conf-reveal show '+reveal.type; rv.innerHTML = reveal.text; }
+  recordScore(q.score(idx));
+  showNext();
+};
+
+// ══════════════════════════════════════════════════════
+// MECHANIC: EMOTIONAL TEMPERATURE
+// ══════════════════════════════════════════════════════
+function renderTemperature(q) {
+  const grad = 'linear-gradient(90deg, #e8f5ee 0%, #fef3e0 50%, #fdf0f1 100%)';
+  return `<div class="temp-wrap">
+    <div class="temp-scale-row">
+      <div class="temp-end">
+        <div class="temp-end-emoji">${q.leftEmoji}</div>
+        <div class="temp-end-label">${q.leftLabel}</div>
+      </div>
+      <div class="temp-track">
+        <input type="range" class="temp-slider" id="temp-sl" min="0" max="100" value="30" step="5"
+          style="background:${grad}" oninput="onTemp(this)">
+      </div>
+      <div class="temp-end">
+        <div class="temp-end-emoji">${q.rightEmoji}</div>
+        <div class="temp-end-label">${q.rightLabel}</div>
+      </div>
+    </div>
+    <div class="temp-readout" id="temp-ro">${q.readouts[1]}</div>
+  </div>`;
+}
+function initTemp(q) {
+  recordScore(q.score(30));
+  showNext();
+}
+window.onTemp = function(el) {
+  const q = QS[cur];
+  const v = parseInt(el.value);
+  const idx = Math.min(4, Math.floor(v/20));
+  const ro = document.getElementById('temp-ro');
+  if (ro) ro.textContent = q.readouts[idx];
+  curScore = q.score(v);
+};
+
+// ══════════════════════════════════════════════════════
+// MECHANIC: MULTIPLE CHOICE (+ chart variant)
+// ══════════════════════════════════════════════════════
+function renderMC(q) {
+  let chartHtml = '';
+  if (q.type === 'mc_chart' && q.chartData) {
+    const maxH = Math.max(...q.chartData.map(c => c.body + c.wickUp + c.wickDown));
+    let candles = '';
+    q.chartData.forEach((c,i) => {
+      const scale = 64 / maxH;
+      const bodyH = Math.max(2, Math.round(c.body * scale));
+      const upH = Math.max(1, Math.round(c.wickUp * scale));
+      const downH = Math.max(1, Math.round(c.wickDown * scale));
+      candles += `<div class="candle-wrap ${c.type}" style="justify-content:flex-end;gap:0">
+        <div class="c-wick" style="height:${upH}px"></div>
+        <div class="c-body" style="height:${bodyH}px"></div>
+        <div class="c-wick" style="height:${downH}px"></div>
+      </div>`;
+    });
+    const trend = '▼ −2.3% from open';
+    chartHtml = `<div class="mini-chart">
+      <div class="chart-header">
+        <span class="chart-title">Intraday · Nifty · 9:15 AM – 2:45 PM · 15min candles</span>
+        <span class="chart-stat">▼ Bearish trend — down from session open</span>
+      </div>
+      <div class="candle-row">${candles}</div>
+    </div>`;
+  }
+  let opts = q.options.map(o =>
+    `<button class="mc-btn" id="mc-${o.key}" onclick="onMC('${o.key}', ${JSON.stringify(o.score)})">
+      <span class="mc-key">${o.key}</span>
+      <span>
+        <span class="mc-text">${o.text}</span>
+        <span class="mc-sub">${o.sub}</span>
+      </span>
+    </button>`
+  ).join('');
+  return chartHtml + `<div class="mc-options">${opts}</div>`;
+}
+window.onMC = function(key, score) {
+  if (answered) return;
+  document.querySelectorAll('.mc-btn').forEach(b => b.disabled=true);
+  const sel = document.getElementById('mc-'+key);
+  if (sel) sel.classList.add('selected');
+  recordScore(score);
+  showNext();
+};
+
+// ══════════════════════════════════════════════════════
+// MECHANIC: PORTFOLIO BUILDER
+// ══════════════════════════════════════════════════════
+let portfolioHoldings = {};
+function renderPortfolio(q) {
+  portfolioHoldings = {};
+  q.instruments.forEach(inst => { portfolioHoldings[inst.id] = 0; });
+  let instHtml = '';
+  q.instruments.forEach(inst => {
+    instHtml += `<div class="pb-instrument" id="pbi-${inst.id}">
+      <div class="pb-inst-header" onclick="toggleInst('${inst.id}')">
+        <span class="pb-inst-name">${inst.name}</span>
+        <span class="pb-inst-risk ${inst.risk}">${inst.risk === 'high' ? 'High Risk' : inst.risk === 'med' ? 'Medium' : 'Low Risk'}</span>
+      </div>
+      <div class="pb-inst-body" id="pbb-${inst.id}">
+        <div class="pb-inst-desc">${inst.desc}</div>
+        <div class="pb-qty-row">
+          <button class="pb-qty-btn" onclick="updatePortfolio('${inst.id}', -1, ${q.budget})">−</button>
+          <span class="pb-qty-val" id="pbq-${inst.id}">0</span>
+          <button class="pb-qty-btn" onclick="updatePortfolio('${inst.id}', 1, ${q.budget})">+</button>
+          <span class="pb-qty-cost">₹${inst.cost.toLocaleString('en-IN')} / unit</span>
+        </div>
+      </div>
+    </div>`;
+  });
+  return `<div class="portfolio-builder">
+    <div class="portfolio-budget" id="pb-budget">
+      <span class="pb-budget-label">Remaining budget</span>
+      <span class="pb-budget-val" id="pb-budget-val">₹${q.budget.toLocaleString('en-IN')}</span>
+    </div>
+    <div class="pb-instruments">${instHtml}</div>
+    <div class="pb-pnl-preview" id="pb-pnl">
+      <div class="pb-pnl-row"><span class="pb-pnl-label">Total invested</span><span class="pb-pnl-val neutral" id="pb-invested">₹0</span></div>
+      <div class="pb-pnl-row"><span class="pb-pnl-label">Projected (bull market)</span><span class="pb-pnl-val pos" id="pb-bull">+₹0</span></div>
+      <div class="pb-pnl-row"><span class="pb-pnl-label">Projected (bear market)</span><span class="pb-pnl-val neg" id="pb-bear">₹0</span></div>
+    </div>
+    <div style="font-size:0.7rem;color:var(--subtle);margin-top:8px">Add at least 1 instrument to continue.</div>
+  </div>`;
+}
+window.toggleInst = function(id) {
+  const body = document.getElementById('pbb-'+id);
+  if (body) body.classList.toggle('open');
+};
+window.updatePortfolio = function(id, delta, budget) {
+  const q = QS[cur];
+  const inst = q.instruments.find(i => i.id === id);
+  if (!inst) return;
+  const newQty = Math.max(0, portfolioHoldings[id] + delta);
+  const totalCost = Object.entries(portfolioHoldings).reduce((s,[k,v]) => s + (q.instruments.find(i=>i.id===k)?.cost||0)*v, 0);
+  const proposedAdd = (newQty - portfolioHoldings[id]) * inst.cost;
+  if (totalCost + proposedAdd > budget) return;
+  portfolioHoldings[id] = newQty;
+  const qEl = document.getElementById('pbq-'+id);
+  if (qEl) qEl.textContent = newQty;
+  updatePortfolioPnL(q, budget);
+};
+function updatePortfolioPnL(q, budget) {
+  const invested = Object.entries(portfolioHoldings).reduce((s,[k,v]) => s + (q.instruments.find(i=>i.id===k)?.cost||0)*v, 0);
+  const bullPnL = Object.entries(portfolioHoldings).reduce((s,[k,v]) => s + (q.instruments.find(i=>i.id===k)?.pnl_bull||0)*v, 0);
+  const bearPnL = Object.entries(portfolioHoldings).reduce((s,[k,v]) => s + (q.instruments.find(i=>i.id===k)?.pnl_bear||0)*v, 0);
+  const rem = budget - invested;
+  const bvEl = document.getElementById('pb-budget-val');
+  if (bvEl) { bvEl.textContent = '₹' + rem.toLocaleString('en-IN'); bvEl.className = 'pb-budget-val' + (rem < 0 ? ' danger' : ''); }
+  const invEl = document.getElementById('pb-invested');
+  if (invEl) invEl.textContent = '₹' + invested.toLocaleString('en-IN');
+  const bullEl = document.getElementById('pb-bull');
+  if (bullEl) bullEl.textContent = (bullPnL >= 0 ? '+₹' : '−₹') + Math.abs(bullPnL).toLocaleString('en-IN');
+  const bearEl = document.getElementById('pb-bear');
+  if (bearEl) bearEl.textContent = (bearPnL >= 0 ? '+₹' : '−₹') + Math.abs(bearPnL).toLocaleString('en-IN');
+  const totalUnits = Object.values(portfolioHoldings).reduce((s,v)=>s+v,0);
+  if (totalUnits > 0) {
+    recordScore(q.score(portfolioHoldings));
+    showNext();
+    document.getElementById('ans-note').textContent = 'Portfolio saved — adjust or continue';
+  }
+}
+function initPortfolio(q) { updatePortfolioPnL(q, q.budget); }
+
+// ══════════════════════════════════════════════════════
+// MECHANIC: SCENARIO MATRIX
+// ══════════════════════════════════════════════════════
+function renderScenarioMatrix(q) {
+  let cells = q.cells.map(c =>
+    `<div class="sc-cell" id="sc-${c.id}" onclick="onScenario('${c.id}')">
+      <div class="sc-cell-emoji">${c.emoji}</div>
+      <span class="sc-cell-label">${c.label}</span>
+      <div class="sc-cell-sub">${c.sub}</div>
+    </div>`
+  ).join('');
+  return `<div class="scenario-matrix">
+    <div class="sc-matrix-grid">${cells}</div>
+    <div class="sc-consequence" id="sc-result"></div>
+  </div>`;
+}
+window.onScenario = function(id) {
+  if (answered) return;
+  const q = QS[cur];
+  const cell = q.cells.find(c => c.id === id);
+  if (!cell) return;
+  document.querySelectorAll('.sc-cell').forEach(el => el.classList.add('locked'));
+  document.getElementById('sc-'+id)?.classList.add('selected');
+  const rv = document.getElementById('sc-result');
+  if (rv && cell.reveal) {
+    rv.className = 'sc-consequence show ' + cell.reveal.type;
+    rv.innerHTML = cell.reveal.text;
+  }
+  recordScore(cell.score);
+  showNext();
+};
+
+// ══════════════════════════════════════════════════════
+// RESULT ENGINE
+// ══════════════════════════════════════════════════════
+function showResult() {
+  document.getElementById('quiz-wrap').style.display = 'none';
+  document.getElementById('result-wrap').style.display = 'block';
+  document.getElementById('hdr-prog-wrap').classList.remove('visible');
+
+  const n = QS.length;
+  const rPct = Math.round((scores.risk / (n * 5)) * 100);
+  const ePct = Math.round((scores.emotion / (n * 5)) * 100);
+  const bPct = Math.round((scores.bias / (n * 5)) * 100);
+  const disc = Math.round((ePct + bPct) / 2);
+  const overall = Math.round((rPct + ePct + bPct) / 3);
+
+  const profile = getProfile(rPct, ePct, bPct);
+
+  document.getElementById('res-title').textContent = profile.name;
+  document.getElementById('res-sub').textContent = profile.desc;
+  document.getElementById('res-pill').innerHTML = `<span class="profile-dot" style="background:${profile.color}"></span>${profile.level}`;
+
+  document.getElementById('risk-badge-card').innerHTML = `
+    <div class="risk-badge-icon" style="background:${profile.color}20">${profile.icon}</div>
+    <div class="risk-badge-text-wrap">
+      <div class="risk-badge-level">Investor Archetype</div>
+      <div class="risk-badge-title" style="color:${profile.color}">${profile.name}</div>
+      <div class="risk-badge-desc">${profile.tagline}</div>
+    </div>`;
+
+  const metrics = [
+    { label:'Risk Appetite', val:rPct, color:rPct>65?'#9b2335':rPct>40?'#92400e':'#2d6a4f',
+      desc: rPct>65?'High. Likely to overtrade and size up under emotional pressure.':rPct>40?'Moderate. Reasonably calibrated to market realities.':'Conservative. Capital preservation over return-seeking. Suits defined-risk strategies.' },
+    { label:'Emotional Control', val:ePct, color:'#5b3d8a',
+      desc: ePct>65?'Strong discipline. Unlikely to revenge-trade or panic-exit under pressure.':ePct>40?'Moderate. Some vulnerability during volatile sessions — watch for impulsive exits.':'High reactivity. Significant impulsive decision risk under stress or loss.' },
+    { label:'Bias Resistance', val:bPct, color:'#92400e',
+      desc: bPct>65?'Low cognitive bias. Independent, process-driven framework.':bPct>40?'Moderate. Watch for confirmation and anchoring biases emerging in trending markets.':'High susceptibility to FOMO, herd mentality, and overconfidence biases.' },
+    { label:'Discipline Index', val:disc, color:'#1e3a5f',
+      desc: disc>65?'Rule-based execution. Pre-planned responses to losses. Rare and valuable.':disc>40?'Developing. Rules exist but are sometimes overridden by emotion.':'Early stage. Strict rule-setting and mentorship strongly advised before scaling up.' },
+  ];
+
+  document.getElementById('score-grid').innerHTML = metrics.map(m => `
+    <div class="score-card">
+      <div class="sc-label">${m.label}</div>
+      <div class="sc-score" style="color:${m.color}">${m.val}<span style="font-size:1rem;color:var(--subtle);font-weight:400">%</span></div>
+      <div class="sc-bar"><div class="sc-fill" style="width:${m.val}%;background:${m.color}"></div></div>
+      <div class="sc-desc">${m.desc}</div>
+    </div>`).join('');
+
+  setTimeout(() => drawRadar(rPct, ePct, bPct, disc, overall), 100);
+
+  document.getElementById('insights').innerHTML = `
+    <div class="insights-title">Key Findings & SEBI-Aligned Recommendations</div>
+    ${profile.insights.map(i => `<div class="insight-row">
+      <div class="ins-label">${i.label}</div>
+      <div class="ins-text">${i.text}</div>
+    </div>`).join('')}`;
+}
+
+function getProfile(r, e, b) {
+  // Adrenaline Trader
+  if (r > 65 && e < 45) return {
+    name: 'Adrenaline Trader', icon: '⚡',
+    tagline: 'High aggression, low emotional control. The most common F&O blow-up profile.',
+    desc: 'You likely revenge-trade after losses and override your own rules under pressure. This profile is the single most common pattern in retail F&O accounts that blow up. The fix is structural, not motivational.',
+    level: 'High Risk — Guardrails Needed', color: '#9b2335',
+    insights: [
+      { label:'Revenge Trading', text:'<strong>Critical risk:</strong> Your responses suggest you increase exposure after losses to recover quickly. Statistically, this is the #1 cause of retail F&O account destruction. Every bad trade followed by a larger trade amplifies the damage mathematically.' },
+      { label:'Overconfidence', text:'<strong>Significant bias detected:</strong> You likely overestimate win rate. Research shows traders in your profile overestimate by 20–30%. Track your actual win rate against expected for 30 trades — the gap will be revealing.' },
+      { label:'Immediate Action', text:'Set a hard daily stop-loss via your broker\'s GTT/risk settings. Make it non-overrideable. Before your next trade, define your maximum weekly loss — and stop trading when you hit it, regardless of conviction.' },
+      { label:'SEBI Guidance', text:'SEBI circular SEBI/HO/MIRSD/2022 recommends mandatory cooling-off after 3 consecutive losses. Based on your profile, your advisor should enforce this. Consider working with a SEBI-registered investment advisor.' },
+      { label:'Position Sizing', text:'Implement 1% risk per trade immediately. At your current risk appetite, you\'ll hit a catastrophic drawdown within 30 trades without this rule. No exceptions, no overrides.' },
+    ]
+  };
+
+  // Systematic Trader
+  if (e > 65 && b > 60) return {
+    name: 'Systematic Trader', icon: '🎯',
+    tagline: 'Strong emotional discipline and low cognitive bias. The consistently profitable profile.',
+    desc: 'Strong emotional discipline and low cognitive bias. You follow rules even when the market tempts deviation. This is the profile associated with consistently profitable retail traders in F&O research.',
+    level: 'Optimal — Structured Execution', color: '#2d6a4f',
+    insights: [
+      { label:'Process Discipline', text:'<strong>Core strength:</strong> You follow your rules under pressure — this is exceptionally rare. Studies show less than 8% of retail traders maintain discipline through drawdowns. Protect this trait as your account and risk scale.' },
+      { label:'Position Sizing', text:'Your emotional discipline can support larger, calculated positions. Ensure you\'re using percentage-of-account sizing. Your risk management is your most valuable asset — formalise it.' },
+      { label:'Advanced Strategies', text:'Your profile is suited for more complex structures: spreads, ratio plays, volatility premium harvesting, systematic backtesting. Consider options selling strategies that monetise your emotional edge.' },
+      { label:'SEBI Guidance', text:'Your profile qualifies for advanced derivative categories. Maintain detailed trade journals — they\'re also useful for SEBI audit readiness if your trading scale increases.' },
+      { label:'Risk to Watch', text:'The main risk at your level is complacency. Systematic traders can drift toward over-reliance on back-tested models that stop working. Review your system\'s performance quarterly.' },
+    ]
+  };
+
+  // Conservative Protector
+  if (r < 35 && e > 55) return {
+    name: 'Conservative Protector', icon: '🛡️',
+    tagline: 'Capital preservation-oriented with solid emotional control. F&O hedger by nature.',
+    desc: 'Low risk appetite paired with solid emotional control. You prioritise capital preservation above returns. Hedging strategies and defined-risk structures are where you\'ll find both consistency and comfort.',
+    level: 'Conservative — Preservation Focus', color: '#1e3a5f',
+    insights: [
+      { label:'Best Fit Strategies', text:'<strong>Strategy alignment:</strong> Covered calls, protective puts, iron condors, bull call spreads, and collars match your psychological makeup precisely. These let you participate in markets with fully defined maximum loss.' },
+      { label:'Watch For', text:'You may exit winners prematurely due to fear of giving back gains. Pre-set profit targets before entering positions — this removes the emotional decision from the heat of the trade.' },
+      { label:'Avoid Entirely', text:'Naked options, leveraged directional bets, and expiry-day scalping are structurally misaligned with your risk profile. The mismatch will compound over time into consistent losses.' },
+      { label:'SEBI Guidance', text:'Your profile qualifies for F&O but SEBI and most registered advisors recommend limiting F&O exposure to under 20% of investment portfolio for conservative profiles. Your natural equity/MF allocation is likely more aligned.' },
+      { label:'Strength', text:'Your emotional stability is a genuine edge. In volatile markets, your ability to not-act while others panic is a direct source of alpha. Develop patience as a strategy.' },
+    ]
+  };
+
+  // Emotional Reactor
+  if (e < 35 && r > 55) return {
+    name: 'Emotional Reactor', icon: '🌊',
+    tagline: 'High stress response and impulsive under pressure. The market tests this profile hardest.',
+    desc: 'You have significant vulnerability to panic and impulse under market stress. Fast markets and F&O leverage amplify these reactions — your emotional state, not your analysis, is driving most decisions.',
+    level: 'High Risk — Emotional Management First', color: '#9b2335',
+    insights: [
+      { label:'Priority', text:'<strong>Before any trading changes:</strong> Address the emotional regulation component first. Trading is 70% psychology and 30% strategy. A superior strategy implemented in a dysregulated emotional state will still lose money.' },
+      { label:'Physiological', text:'Your body\'s stress response is highly activated by P&L changes. This is not a character flaw — it\'s a physiological pattern. Pre-trade breathwork (5 minutes of box breathing) and position sizing that makes a loss "boring" are evidence-based interventions.' },
+      { label:'Immediate Rule', text:'Implement a \'24-hour rule\' after any significant loss: no new positions for 24 hours after a loss exceeding 1.5% of capital. This single rule prevents the cascade of emotional decisions that destroy accounts.' },
+      { label:'Reduce Size', text:'Your current position sizes are likely too large relative to your capital — they\'re generating stress levels that impair rational decision-making. Halve your position size for 30 trading days and track whether emotional reactions decrease.' },
+      { label:'SEBI Guidance', text:'A SEBI-registered advisor can help you build a structured trading plan with hard guardrails that your emotional state cannot override. This is not optional at your risk level — it\'s protective.' },
+    ]
+  };
+
+  // Adaptive Trader (default)
+  return {
+    name: 'Adaptive Trader', icon: '🔄',
+    tagline: 'Balanced but inconsistent. Your edge depends on which version of you shows up.',
+    desc: 'Balanced and mixed profile. Some sessions disciplined, some reactive. Your P&L is likely inconsistent — you can be your strongest asset or biggest liability depending on emotional state and market conditions.',
+    level: 'Moderate Risk — Development Phase', color: '#92400e',
+    insights: [
+      { label:'Core Pattern', text:'<strong>Inconsistency risk:</strong> Your largest risk is the version of yourself that shows up on bad days. Build a pre-trade checklist (market environment, your emotional state, position size, entry trigger, exit plan) and follow it ritualistically.' },
+      { label:'Emotional Regulation', text:'Build a pre-market ritual: 10 minutes of journaling or breathing before placing a single order. Neuroscience research shows this primes prefrontal cortex activity and reduces amygdala-driven reactive decisions.' },
+      { label:'Trade Journal', text:'Track P&L alongside emotional state, sleep quality, and stress level for each trade. Patterns will emerge within 30 trading days — showing you which internal conditions produce your best and worst trades.' },
+      { label:'SEBI Guidance', text:'Moderate derivative exposure recommended. A SEBI-registered investment advisor can help formalise your position sizing and loss limits before emotional states override them.' },
+      { label:'Next 90 Days', text:'Focus on one specific bias you identified in this assessment. Build one rule that directly counters it. Measure whether that rule improves your performance over 30 trades before adding more changes.' },
+    ]
+  };
+}
+
+// ══════════════════════════════════════════════════════
+// RADAR CHART
+// ══════════════════════════════════════════════════════
+function drawRadar(r, e, b, d, o) {
+  const canvas = document.getElementById('radar');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2 + 8;
+  const R = 95;
+  const labels = ['Risk','Emotion','Bias','Discipline','Overall'];
+  const vals = [r/100, e/100, b/100, d/100, o/100];
+  const N = 5;
+  const pt = (i, r) => {
+    const a = (Math.PI*2*i/N) - Math.PI/2;
+    return { x: cx + r*Math.cos(a), y: cy + r*Math.sin(a) };
+  };
+  ctx.clearRect(0,0,W,H);
+  // Grid rings
+  [0.25,0.5,0.75,1].forEach(f => {
+    ctx.beginPath();
+    for (let i=0;i<N;i++) { const p=pt(i,R*f); i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y); }
+    ctx.closePath();
+    ctx.strokeStyle = f===1?'#c8c5b8':'#e2e0d8';
+    ctx.lineWidth = f===1?1.5:1;
+    ctx.stroke();
+  });
+  // Spokes
+  for (let i=0;i<N;i++) {
+    const p=pt(i,R);
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(p.x,p.y);
+    ctx.strokeStyle='#e2e0d8'; ctx.lineWidth=1; ctx.stroke();
+  }
+  // Data area
+  ctx.beginPath();
+  for (let i=0;i<N;i++) { const p=pt(i,R*vals[i]); i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y); }
+  ctx.closePath();
+  ctx.fillStyle='rgba(26,25,23,0.07)'; ctx.fill();
+  ctx.strokeStyle='#1a1917'; ctx.lineWidth=2; ctx.stroke();
+  // Data points
+  for (let i=0;i<N;i++) {
+    const p=pt(i,R*vals[i]);
+    ctx.beginPath(); ctx.arc(p.x,p.y,4.5,0,Math.PI*2);
+    ctx.fillStyle='#1a1917'; ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x,p.y,2.5,0,Math.PI*2);
+    ctx.fillStyle='#f5f4f1'; ctx.fill();
+  }
+  // Labels
+  ctx.fillStyle='#706e65'; ctx.font='bold 11px "DM Sans", sans-serif'; ctx.textAlign='center';
+  for (let i=0;i<N;i++) {
+    const p=pt(i,R+24);
+    ctx.fillText(labels[i], p.x, p.y+4);
+  }
+}
+
+// ══════════════════════════════════════════════════════
+// PDF REPORT (print-friendly)
+// ══════════════════════════════════════════════════════
+function generateReport() {
+  window.print();
+}
+</script>
+
+<style media="print">
+  header, footer, .action-row, .dims-row, .btn-next-wrap { display: none !important; }
+  body { background: #fff; }
+  #result-wrap { display: block !important; padding: 1rem; }
+  .score-card, .radar-card, .insights-card, .risk-badge-card { break-inside: avoid; }
+</style>
+</body>
+</html>
